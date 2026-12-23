@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mapa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="El nostre mapa">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="icons/icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="icons/icon-152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="icons/icon-120.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/750x1334.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/828x1792.png">
+<link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1125x2436.png">
+<link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1242x2688.png">
+<link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1170x2532.png">
+<link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1179x2556.png">
+<link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1284x2778.png">
+<link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1290x2796.png">
+<link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1206x2622.png">
+<link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="splash/1320x2868.png">
+<link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/1488x2266.png">
+<link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/1640x2360.png">
+<link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/1668x2388.png">
+<link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="splash/2048x2732.png">
+<meta name="theme-color" content="#f7f4ef">
+<title>El nostre mapa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+<script src="https://cdn.jsdelivr.net/npm/exifr@7.1.3/dist/lite.umd.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+:root {
+  --cream: #f7f4ef; --warm-white: #fdfcfa; --text: #2a2520;
+  --text-muted: #9a9088; --accent: #c9846a; --accent-light: #f0ddd5;
+  --border: #e8e2da; --danger: #c0614a;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+.xifres-alineades, .dies-num, .stat-card-num, .stats-user-num, .xifra-num, .counter-num {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "lnum" 1, "tnum" 1;
+}
+html, body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); height: 100%; width: 100%; display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; position: fixed; inset: 0; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+@supports (height: 100dvh) { html, body { height: 100dvh; } }
+button { font-family: 'DM Sans', sans-serif; touch-action: manipulation; }
+.pantalla-scroll, .modal, .visor-info, .lloc-scroll, .fotos-strip, #triarLlocLlista, #moureLlista { overscroll-behavior: contain; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+input:focus-visible, textarea:focus-visible { outline: none; }
+.camp-text:focus, .camp-titol:focus { border: none; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
+
+/* ── LOGIN ── */
+.login-screen { position: fixed; inset: 0; background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 99999; gap: 28px; padding: 24px; }
+.login-screen.hidden { display: none; }
+.login-title { font-family: 'Cormorant Garamond', serif; font-size: 32px; font-style: italic; font-weight: 300; color: var(--text); text-align: center; line-height: 1.2; }
+.login-form { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 280px; }
+.login-user-btns { display: flex; gap: 10px; }
+.login-user-btn { flex: 1; padding: 14px 8px; border: 1px solid var(--border); border-radius: 2px; background: var(--warm-white); font-size: 14px; font-weight: 300; color: var(--text-muted); cursor: pointer; text-align: center; transition: all 0.2s; letter-spacing: 0.04em; }
+.login-user-btn.selected { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+.login-input { padding: 14px 16px; border: 1px solid var(--border); border-radius: 2px; background: var(--warm-white); font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; color: var(--text); outline: none; text-align: center; letter-spacing: 0.15em; transition: border-color 0.2s; -webkit-appearance: none; }
+.login-input:focus { border-color: var(--accent); }
+.login-btn { padding: 14px; background: var(--text); color: var(--warm-white); border: none; border-radius: 2px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.login-btn:active { background: #444; }
+.login-error { font-size: 12px; color: var(--danger); text-align: center; min-height: 16px; }
+
+/* ── HEADER ── */
+header { min-height: calc(63px + var(--safe-top)); padding: calc(10px + var(--safe-top)) 16px 10px; background: var(--warm-white); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 10px; flex-shrink: 0; z-index: 100; }
+.dies-boc { background: none; border: none; padding: 0; text-align: left; cursor: pointer; display: block; }
+/* les dues versions ocupen exactament el mateix, així la capçalera no es mou */
+.dies-num { margin-left: -1px; height: 27px; display: flex; align-items: center; font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; color: var(--accent); line-height: 1; letter-spacing: 0.01em; white-space: nowrap; }
+.dies-num.llarg { font-size: 16px; font-style: italic; }
+.dies-label { height: 12px; font-size: 9.5px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-top: 4px; white-space: nowrap; }
+.dies-boc:active .dies-num { opacity: 0.6; }
+header .user-badge { margin-left: auto; }
+.barra { display: flex; align-items: center; background: var(--warm-white); border-top: 1px solid var(--border); padding: 9px 4px calc(9px + var(--safe-bottom)); flex-shrink: 0; z-index: 100; }
+@media (min-width: 700px) { .barra { justify-content: center; gap: 34px; padding: 11px 4px; } }
+.barra-btn { flex: 1; max-width: 110px; display: flex; align-items: center; justify-content: center; background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 6px 0; }
+.barra-btn:active, .barra-btn:hover { color: var(--accent); }
+.barra-ic { display: flex; align-items: center; justify-content: center; height: 26px; }
+.barra-ic svg { width: 25px; height: 25px; }
+.barra-nou { color: var(--accent); }
+.barra-cercle { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: #fff; box-shadow: 0 3px 14px rgba(201,132,106,0.45); }
+.barra-cercle svg { width: 22px; height: 22px; }
+body.picking .barra { display: none; }
+.btn-icon { background: none; border: 1px solid var(--border); border-radius: 2px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text-muted); font-size: 15px; flex-shrink: 0; }
+.btn-icon:active { border-color: var(--accent); color: var(--accent); }
+.user-badge { font-size: 10px; color: var(--text-muted); letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid var(--border); border-radius: 2px; padding: 4px 7px; cursor: pointer; background: none; white-space: nowrap; }
+.user-badge:active { color: var(--danger); border-color: var(--danger); }
+
+/* ── MAPA ── */
+#map { flex: 1; width: 100%; }
+.marker-cluster-small, .marker-cluster-medium, .marker-cluster-large { background-color: rgba(201,132,106,0.2) !important; }
+.marker-cluster-small div, .marker-cluster-medium div, .marker-cluster-large div { background-color: rgba(201,132,106,0.85) !important; color: white !important; font-family: 'DM Sans', sans-serif !important; font-size: 12px !important; }
+.leaflet-control-zoom { border: 1px solid var(--border) !important; border-radius: 2px !important; box-shadow: none !important; }
+.leaflet-control-zoom a { color: var(--text) !important; font-weight: 300 !important; border-color: var(--border) !important; width: 32px !important; height: 32px !important; line-height: 32px !important; }
+.leaflet-control-attribution { font-size: 9px !important; background: rgba(253,252,250,0.85) !important; }
+.custom-pin { width: 12px; height: 12px; background: var(--accent); border: 2.5px solid white; border-radius: 50%; box-shadow: 0 2px 8px rgba(0,0,0,0.2); cursor: pointer; }
+.bombolla { background: rgba(201,132,106,0.85); color: #fff; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; border: 2px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+.foto-pin { position: relative; width: 52px; height: 52px; cursor: pointer; }
+.foto-pin-wrap { position: absolute; inset: 0; border-radius: 6px; border: 2.5px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.25); overflow: hidden; background: var(--accent-light); display: flex; align-items: center; justify-content: center; z-index: 3; }
+.foto-pin-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-pin-wrap span { font-size: 15px; color: var(--accent); }
+.foto-pin.pila::before, .foto-pin.pila::after { content: ''; position: absolute; inset: 0; border-radius: 6px; background: var(--warm-white); border: 2.5px solid white; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.foto-pin.pila::before { transform: translate(7px, -7px) rotate(7deg); z-index: 1; }
+.foto-pin.pila::after { transform: translate(3px, -3.5px) rotate(-3.5deg); z-index: 2; }
+.pin-count { position: absolute; bottom: -5px; right: -5px; z-index: 5; background: var(--accent); color: white; font-size: 10px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; display: flex; align-items: center; justify-content: center; border: 2px solid white; }
+body.picking #map { cursor: crosshair; }
+body.picking header, body.picking .barra { visibility: hidden; }
+.picking-banner { display: none; position: fixed; bottom: calc(28px + var(--safe-bottom)); left: 50%; transform: translateX(-50%); background: var(--text); color: var(--warm-white); padding: 12px 24px; border-radius: 24px; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; z-index: 6000; white-space: nowrap; box-shadow: 0 4px 16px rgba(0,0,0,0.2); }
+body.picking .picking-banner { display: block; }
+
+/* ── FAB ── */
+/* ── TOAST ── */
+.toast { position: fixed; bottom: calc(96px + var(--safe-bottom)); left: 50%; transform: translateX(-50%); background: var(--text); color: var(--warm-white); padding: 10px 20px; border-radius: 20px; font-size: 13px; z-index: 99000; opacity: 0; transition: opacity 0.3s; pointer-events: none; max-width: 90vw; text-align: center; }
+.toast.show { opacity: 1; }
+
+/* ── MODALS / SHEETS ── */
+.modal-overlay { display: none; position: fixed; inset: 0; background: rgba(42,37,32,0.5); z-index: 5000; align-items: flex-end; justify-content: center; }
+.modal-overlay.active { display: flex; }
+.modal { background: var(--warm-white); border: 1px solid var(--border); border-radius: 12px 12px 0 0; padding: 22px 20px calc(28px + var(--safe-bottom)); width: 100%; max-width: 480px; max-height: 92vh; overflow-y: auto; position: relative; animation: slideUp 0.25s ease; }
+@media (min-width: 600px) { .modal-overlay { align-items: center; } .modal { border-radius: 4px; padding: 30px 28px 26px; max-height: 90vh; } }
+@keyframes slideUp { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.modal-handle { width: 36px; height: 4px; background: var(--border); border-radius: 2px; margin: 0 auto 18px; display: block; }
+@media (min-width: 600px) { .modal-handle { display: none; } }
+.modal-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 300; font-style: italic; color: var(--text); margin-bottom: 18px; padding-right: 34px; }
+.modal-close { position: absolute; top: 14px; right: 14px; background: none; border: none; font-size: 22px; color: var(--text-muted); cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; }
+.form-group { margin-bottom: 16px; }
+label { display: block; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+input[type="text"], input[type="date"], input[type="email"], input[type="password"], textarea { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 2px; background: var(--cream); font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; color: var(--text); outline: none; transition: border-color 0.2s; resize: none; -webkit-appearance: none; }
+input:focus, textarea:focus { border-color: var(--accent); background: var(--warm-white); }
+textarea { height: 84px; line-height: 1.6; }
+.btn-save { width: 100%; padding: 14px; background: var(--accent); color: white; border: none; border-radius: 2px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; margin-top: 8px; -webkit-appearance: none; }
+.btn-save:active { background: #b87460; }
+.btn-save:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+.btn-secondary { width: 100%; padding: 13px; background: var(--text); color: var(--warm-white); border: none; border-radius: 2px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; -webkit-appearance: none; }
+.btn-secondary:active { background: #444; }
+.btn-ghost { width: 100%; padding: 13px; background: none; border: 1px solid var(--border); color: var(--text-muted); border-radius: 2px; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.btn-ghost:active { border-color: var(--accent); color: var(--accent); }
+
+/* ── FORMULARI DE RECORD ── */
+.camp-titol { border: none; background: none; padding: 16px 2px 4px; font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; font-weight: 400; }
+.camp-titol:focus { background: none; border: none; }
+.camp-text { border: none; background: none; padding: 14px 2px 6px; height: 92px; font-size: 16px; line-height: 1.65; }
+.camp-text:focus { background: none; border: none; }
+#btnAfegirTitol { padding-bottom: 12px; }
+.fitxa { border-top: 1px solid var(--border); margin-top: 6px; }
+.fila-dada { position: relative; width: 100%; display: flex; align-items: center; gap: 12px; background: none; border: none; border-bottom: 1px solid var(--border); padding: 14px 2px; cursor: pointer; text-align: left; }
+.fila-dada:active { background: var(--cream); }
+.fila-etiqueta { font-size: 10px; letter-spacing: 0.11em; text-transform: uppercase; color: var(--text-muted); flex-shrink: 0; width: 74px; }
+.fila-valor { flex: 1; min-width: 0; font-size: 14px; font-weight: 300; color: var(--text); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fila-valor.buit { color: var(--text-muted); font-style: italic; }
+.fila-dada input[type="date"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: none; padding: 0; cursor: pointer; }
+.peu-desar { padding-top: 20px; }
+
+/* ── SELECTOR D'UBICACIÓ SOBRE EL MAPA ── */
+.ubi-cercador { display: none; position: fixed; top: 0; left: 0; right: 0; z-index: 6000; padding: calc(10px + var(--safe-top)) 12px 0; }
+body.picking .ubi-cercador { display: block; }
+.ubi-cerca-fila { display: flex; align-items: center; gap: 8px; background: var(--warm-white); border: 1px solid var(--border); border-radius: 30px; padding: 6px 8px; box-shadow: 0 6px 22px rgba(42,37,32,0.16); }
+.ubi-cerca-fila input { border: none; background: none; padding: 8px 2px; font-size: 16px; }
+.ubi-cerca-fila input:focus { border: none; background: none; }
+.ubi-cerca-fila .btn-icon { border: none; width: 34px; height: 34px; flex-shrink: 0; }
+.ubi-resultats { background: var(--warm-white); border: 1px solid var(--border); border-radius: 10px; margin-top: 8px; max-height: 46vh; overflow-y: auto; overscroll-behavior: contain; box-shadow: 0 6px 22px rgba(42,37,32,0.16); }
+.ubi-resultats:empty { display: none; }
+.cerca-fila { padding: 13px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.cerca-fila:last-child { border-bottom: none; }
+.cerca-fila:active { background: var(--cream); }
+.cerca-nom { font-size: 14px; font-weight: 300; line-height: 1.4; }
+.cerca-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cerca-estat { font-size: 13px; font-weight: 300; font-style: italic; color: var(--text-muted); padding: 16px 14px; line-height: 1.6; }
+.ubi-creu { display: none; position: fixed; left: 50%; top: 50%; z-index: 5900; transform: translate(-50%, -100%); pointer-events: none; }
+body.picking .ubi-creu { display: block; }
+.ubi-creu-punt { width: 22px; height: 22px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--accent); border: 3px solid white; box-shadow: 0 3px 10px rgba(0,0,0,0.3); }
+.ubi-creu-ombra { width: 8px; height: 3px; border-radius: 50%; background: rgba(42,37,32,0.25); margin: 5px auto 0; }
+.ubi-peu { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 6000; background: var(--warm-white); border-top: 1px solid var(--border); padding: 14px 16px calc(14px + var(--safe-bottom)); box-shadow: 0 -6px 24px rgba(42,37,32,0.12); }
+body.picking .ubi-peu { display: block; }
+.ubi-peu-nom { font-size: 14px; font-weight: 300; line-height: 1.45; margin-bottom: 12px; min-height: 20px; }
+.ubi-peu-nom span { color: var(--text-muted); font-size: 12px; display: block; margin-top: 2px; }
+.photo-upload-area { border: 1px dashed var(--border); border-radius: 2px; padding: 20px; text-align: center; cursor: pointer; background: var(--cream); position: relative; }
+.photo-upload-area:active { border-color: var(--accent); }
+.photo-upload-area input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.photo-upload-text { font-size: 13px; color: var(--text-muted); }
+.foto-previa { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; background: var(--cream); display: flex; align-items: center; justify-content: center; }
+.foto-previa img { width: 100%; max-height: 46vh; object-fit: contain; display: block; }
+.foto-accions { display: flex; gap: 18px; margin-top: 10px; }
+.enllac-btn { background: none; border: none; padding: 6px 0; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.enllac-btn:active, .enllac-btn:hover { color: var(--accent); }
+.enllac-btn.perill:active, .enllac-btn.perill:hover { color: var(--danger); }
+.fotos-strip { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 2px; -webkit-overflow-scrolling: touch; }
+.fotos-strip:empty { display: none; }
+.foto-thumb { position: relative; width: 74px; height: 74px; flex-shrink: 0; border-radius: 3px; overflow: hidden; background: var(--accent-light); border: 1px solid var(--border); }
+.foto-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.foto-thumb-x { position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%; background: rgba(42,37,32,0.6); color: white; border: none; font-size: 13px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.foto-thumb-gps { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(42,37,32,0.65)); color: white; font-size: 9px; text-align: center; padding: 8px 2px 3px; letter-spacing: 0.04em; }
+.multi-nota { font-size: 12px; color: var(--accent); font-style: italic; margin-top: 8px; }
+.ubi-box { border: 1px solid var(--border); border-radius: 3px; background: var(--cream); padding: 12px 14px; }
+.ubi-estat { font-size: 13px; font-weight: 300; color: var(--text); margin-bottom: 10px; }
+.ubi-estat.buit { color: var(--text-muted); font-style: italic; }
+.ubi-font { font-size: 10px; color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 10px; }
+.ubi-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini-btn { font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-muted); background: var(--warm-white); border: 1px solid var(--border); border-radius: 2px; padding: 10px 13px; cursor: pointer; min-height: 38px; }
+.mini-btn:active { border-color: var(--accent); color: var(--accent); }
+.fila-crear { display: flex; gap: 8px; align-items: stretch; }
+.ajuda-cerca { font-size: 11.5px; font-weight: 300; color: var(--text-muted); line-height: 1.5; margin: 8px 0 4px; }
+.cerca-fila { padding: 13px 2px; border-bottom: 1px solid var(--border); cursor: pointer; }
+.cerca-fila:active { background: var(--cream); }
+.cerca-nom { font-size: 14px; font-weight: 300; line-height: 1.4; }
+.cerca-sub { font-size: 11.5px; color: var(--text-muted); margin-top: 3px; line-height: 1.4; }
+.cerca-estat { font-size: 13px; font-weight: 300; font-style: italic; color: var(--text-muted); padding: 16px 2px; line-height: 1.6; }
+.fila-crear input { flex: 1; min-width: 0; }
+.fila-crear .mini-btn { white-space: nowrap; }
+.suggeriments { margin-top: 12px; }
+.sug-titol { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; line-height: 1.6; }
+.sug-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.sug-chip { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 300; color: var(--text); background: var(--warm-white); border: 1px solid var(--border); border-radius: 16px; padding: 6px 12px 6px 6px; cursor: pointer; }
+.sug-chip.actiu { border-color: var(--accent); background: var(--accent-light); color: var(--accent); }
+.sug-chip img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; }
+.sug-chip .sug-punt { width: 22px; height: 22px; border-radius: 50%; background: var(--accent-light); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--accent); }
+.sug-dist { font-size: 10px; color: var(--text-muted); }
+
+/* ── VISOR (pila de fotos) ── */
+.visor { display: none; position: fixed; inset: 0; z-index: 4000; }
+.visor.active { display: flex; }
+.visor-caixa { display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--cream); overflow: hidden; }
+@media (min-width: 700px) {
+  .visor { background: rgba(42,37,32,0.42); backdrop-filter: blur(7px); -webkit-backdrop-filter: blur(7px); align-items: center; justify-content: center; padding: 28px; }
+  .visor-caixa { width: min(720px, 92vw); height: min(86vh, 860px); border-radius: 14px; box-shadow: 0 24px 70px rgba(42,37,32,0.32); }
+}
+.visor-top { display: flex; align-items: flex-start; gap: 10px; padding: calc(12px + var(--safe-top)) 14px 8px; flex-shrink: 0; }
+@media (min-width: 700px) { .visor-top { padding: 16px 18px 8px; } }
+.visor-cap-col { min-width: 0; flex: 1; }
+.visor-cap { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.visor-titol { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-style: italic; font-weight: 300; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn-titol { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 2px 4px; flex-shrink: 0; display: flex; align-items: center; }
+.btn-titol svg { width: 15px; height: 15px; }
+.btn-icon svg { width: 17px; height: 17px; }
+.btn-titol:active, .btn-titol:hover { color: var(--accent); }
+.visor-sub { font-size: 10px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 2px; }
+.visor-sub:empty { display: none; }
+.visor-desc { font-size: 12.5px; font-weight: 300; color: var(--text-muted); line-height: 1.55; margin-top: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.visor-desc:empty { display: none; }
+.visor-top-btns { display: flex; gap: 6px; flex-shrink: 0; }
+.visor-mig { flex: 0 0 auto; position: relative; display: flex; min-height: 130px; transition: height 0.3s cubic-bezier(.22,.75,.3,1); }
+.visor-pila { flex: 1; position: relative; margin: 6px 18px 26px; min-height: 140px; touch-action: pan-y; }
+.pila-fletxa { display: none; position: absolute; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--warm-white); color: var(--text-muted); font-size: 20px; line-height: 1; cursor: pointer; z-index: 300; align-items: center; justify-content: center; box-shadow: 0 2px 10px rgba(42,37,32,0.12); }
+.pila-fletxa:hover { color: var(--accent); border-color: var(--accent); }
+.pila-fletxa.esq { left: -4px; }
+.pila-fletxa.dre { right: -4px; }
+.pila-fletxa[disabled] { opacity: 0.25; cursor: default; }
+@media (min-width: 700px) { .visor-mig.multiple .pila-fletxa { display: flex; } }
+.pila-card { position: absolute; inset: 0; margin: auto; background: var(--warm-white); border-radius: 10px; overflow: hidden; box-shadow: 0 6px 26px rgba(42,37,32,0.16); transition: transform 0.34s cubic-bezier(.22,.75,.3,1), opacity 0.34s ease; transform-origin: 50% 100%; display: flex; align-items: center; justify-content: center; will-change: transform; }
+.pila-card.arrossegant { transition: none; }
+.pila-card img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+.pila-card .sense-foto { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 100%; background: var(--accent-light); }
+.pila-card .sense-foto span { font-size: 26px; color: var(--accent); }
+.pila-card .sense-foto small { font-size: 11px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; }
+.pila-carregant { position: absolute; inset: 0; background: rgba(253,252,250,0.55); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.visor-dots { display: flex; gap: 5px; justify-content: center; align-items: center; padding: 2px 0 10px; flex-shrink: 0; }
+.visor-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); transition: all 0.25s; }
+.visor-dot.actiu { background: var(--accent); width: 16px; border-radius: 3px; }
+.visor-comptador { font-size: 11px; color: var(--text-muted); letter-spacing: 0.08em; margin-left: 8px; }
+.visor-info { flex: 1 1 auto; min-height: 0; overflow-x: hidden; background: var(--warm-white); border-top: 1px solid var(--border); padding: 15px 18px calc(15px + var(--safe-bottom)); overflow-y: auto; display: flex; flex-direction: column; }
+.visor-meta { font-size: 11px; color: var(--text-muted); letter-spacing: 0.07em; text-transform: uppercase; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.visor-meta .usuari { color: var(--accent); }
+.visor-adreca { font-size: 12px; font-weight: 300; color: var(--text-muted); margin: -2px 0 8px; }
+.visor-record-titol { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; margin-bottom: 6px; }
+.visor-text { font-size: 14px; font-weight: 300; line-height: 1.7; white-space: pre-wrap; }
+.visor-accions { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: auto; padding-top: 14px; }
+.visor-accions button { font-size: 11px; color: var(--text-muted); background: none; border: none; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; padding: 8px 0; }
+.visor-accions button:active { color: var(--accent); }
+.visor-accions .esborrar { margin-left: auto; display: flex; align-items: center; }
+.visor-accions .esborrar svg { width: 17px; height: 17px; }
+.btn-esborrar-lloc { background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; padding: 4px; }
+.btn-esborrar-lloc svg { width: 18px; height: 18px; }
+.btn-esborrar-lloc:active { color: var(--danger); }
+.visor-accions .esborrar:active { color: var(--danger); }
+
+/* ── LIGHTBOX ── */
+.lightbox { display: none; position: fixed; inset: 0; background: #1c1815; z-index: 8000; align-items: center; justify-content: center; overflow: hidden; touch-action: none; }
+.lightbox.active { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; transform-origin: 0 0; will-change: transform; user-select: none; -webkit-user-drag: none; }
+.lightbox-close { position: absolute; top: calc(14px + var(--safe-top)); right: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.15); color: white; border: none; font-size: 20px; cursor: pointer; z-index: 2; }
+.lightbox-hint { position: absolute; bottom: calc(18px + var(--safe-bottom)); left: 0; right: 0; text-align: center; color: rgba(255,255,255,0.5); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── PANTALLES COMPLETES (graella, llocs, stats) ── */
+.pantalla { display: none; position: fixed; inset: 0; background: var(--cream); z-index: 3800; flex-direction: column; }
+.pantalla.active { display: flex; }
+.pantalla-header { padding: calc(12px + var(--safe-top)) 16px 12px; background: var(--warm-white); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; flex-shrink: 0; }
+.pantalla-header-top { display: flex; align-items: center; gap: 12px; }
+.pantalla-titol { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-style: italic; font-weight: 300; }
+.pantalla-back { background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; padding: 2px; }
+.pantalla-back svg { width: 21px; height: 21px; }
+.pantalla-back:active { color: var(--accent); }
+.pantalla-scroll { flex: 1; overflow-x: hidden; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 16px 16px calc(30px + var(--safe-bottom)); }
+.filtres { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; max-width: 100%; }
+.filtre-label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); }
+.filtre-select { font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 300; color: var(--text); background: var(--cream); border: 1px solid var(--border); border-radius: 2px; padding: 5px 22px 5px 8px; outline: none; cursor: pointer; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%239a9088'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 7px center; }
+.filtre-select:focus { border-color: var(--accent); }
+.filtre-btn { font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); background: var(--cream); border: 1px solid var(--border); border-radius: 2px; padding: 7px 11px; cursor: pointer; }
+.filtre-btn.actiu { color: var(--accent); border-color: var(--accent); background: var(--accent-light); }
+.filtre-count { font-size: 10px; color: var(--text-muted); letter-spacing: 0.06em; margin-left: auto; }
+.buit-msg { padding: 40px 20px; text-align: center; color: var(--text-muted); font-style: italic; font-size: 13px; grid-column: 1/-1; }
+
+/* graella de records */
+.graella-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 100%; }
+@media (min-width: 500px) { .graella-grid { grid-template-columns: repeat(4, 1fr); gap: 4px; } }
+@media (min-width: 800px) { .graella-grid { grid-template-columns: repeat(6, 1fr); gap: 4px; } }
+.graella-item { aspect-ratio: 1; overflow: hidden; cursor: pointer; background: var(--accent-light); position: relative; }
+.graella-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.graella-item-nofoto { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 6px; }
+.graella-item-nofoto span { font-size: 10px; color: var(--accent); letter-spacing: 0.06em; text-align: center; }
+.graella-etiqueta { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(42,37,32,0.62)); color: white; font-size: 10px; padding: 16px 6px 5px; font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* llista de llocs */
+.llocs-llista { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 620px) { .llocs-llista { grid-template-columns: 1fr 1fr; } }
+.lloc-fila { display: flex; gap: 12px; align-items: center; background: var(--warm-white); border: 1px solid var(--border); border-radius: 6px; padding: 10px; cursor: pointer; }
+.lloc-fila:active { border-color: var(--accent); }
+.lloc-fila-img { width: 62px; height: 62px; border-radius: 4px; object-fit: cover; flex-shrink: 0; background: var(--accent-light); }
+.lloc-fila-nofoto { width: 62px; height: 62px; border-radius: 4px; background: var(--accent-light); flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+.lloc-fila-nofoto svg { width: 22px; height: 22px; }
+.lloc-fila-cos { min-width: 0; flex: 1; }
+.lloc-fila-nom { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; margin-bottom: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lloc-fila-meta { font-size: 10px; color: var(--text-muted); letter-spacing: 0.07em; text-transform: uppercase; }
+.lloc-fila-desc { font-size: 12px; font-weight: 300; color: var(--text-muted); margin-top: 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seccio-titol { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin: 22px 0 10px; }
+.seccio-titol:first-child { margin-top: 0; }
+
+/* ── ESTADÍSTIQUES ── */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+@media (min-width: 500px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+.stat-card { background: var(--warm-white); border: 1px solid var(--border); border-radius: 6px; padding: 16px 14px; text-align: center; }
+.stat-card-num { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+.stat-card-label { font-size: 10px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.4; }
+.stats-bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.stats-bar-label { font-size: 12px; color: var(--text); font-style: italic; min-width: 90px; max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.stats-bar-wrap { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.stats-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 0.6s ease; }
+.stats-bar-count { font-size: 11px; color: var(--text-muted); min-width: 20px; text-align: right; }
+.stats-month-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.stats-month-label { font-size: 11px; color: var(--text-muted); min-width: 70px; letter-spacing: 0.04em; }
+.stats-month-bar-wrap { flex: 1; height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; }
+.stats-month-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-light), var(--accent)); border-radius: 4px; transition: width 0.6s ease; }
+.stats-user-split { display: flex; gap: 12px; background: var(--warm-white); border: 1px solid var(--border); border-radius: 6px; padding: 16px; margin-bottom: 12px; }
+.stats-user-col { flex: 1; text-align: center; }
+.stats-user-name { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+.stats-user-num { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 300; color: var(--accent); line-height: 1; }
+.stats-user-pct { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+.stats-divider { height: 1px; background: var(--border); margin: 8px 0 20px; }
+
+/* ── CONFIRMACIÓ ── */
+.confirm-overlay { display: none; position: fixed; inset: 0; background: rgba(42,37,32,0.55); z-index: 9500; align-items: flex-end; justify-content: center; }
+.confirm-overlay.active { display: flex; }
+.confirm-box { background: var(--warm-white); width: 100%; max-width: 420px; border-radius: 12px 12px 0 0; padding: 24px 20px calc(20px + var(--safe-bottom)); animation: slideUp 0.2s ease; }
+@media (min-width: 600px) { .confirm-overlay { align-items: center; } .confirm-box { border-radius: 6px; padding: 26px 24px 22px; } }
+.confirm-text { font-size: 15px; font-weight: 300; line-height: 1.6; margin-bottom: 18px; }
+.confirm-btns { display: flex; flex-direction: column; gap: 8px; }
+.confirm-btn { padding: 13px; border-radius: 2px; border: none; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; }
+.confirm-btn.perill { background: var(--danger); color: white; }
+.confirm-btn.principal { background: var(--accent); color: white; }
+.confirm-btn.neutre { background: none; border: 1px solid var(--border); color: var(--text-muted); }
+
+/* ── CÀRREGA ── */
+.loading { position: fixed; inset: 0; background: var(--cream); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 9999; gap: 16px; transition: opacity 0.4s; }
+.loading.hidden { opacity: 0; pointer-events: none; }
+.loading-title { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-style: italic; font-weight: 300; color: var(--text); }
+.loading-sub { font-size: 11px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+/* ── DADES ── */
+.xifres { display: flex; border: 1px solid var(--border); border-radius: 6px; background: var(--warm-white); overflow: hidden; }
+.xifra { flex: 1; text-align: center; padding: 16px 6px 14px; border-right: 1px solid var(--border); }
+.xifra:last-child { border-right: none; }
+.xifra-num { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: var(--accent); line-height: 1; }
+.xifra-lab { font-size: 9px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 7px; }
+.fet { padding: 13px 0; border-bottom: 1px solid var(--border); }
+.fet:last-child { border-bottom: none; }
+.fet-etiqueta { font-size: 9.5px; color: var(--text-muted); letter-spacing: 0.11em; text-transform: uppercase; }
+.fet-valor { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-style: italic; font-weight: 400; margin-top: 4px; line-height: 1.3; }
+.fet-extra { font-size: 12px; font-weight: 300; color: var(--text-muted); margin-top: 3px; line-height: 1.5; }
+.enllac { color: var(--accent); cursor: pointer; border-bottom: 1px solid var(--accent-light); }
+.stats-peu { margin-top: 30px; padding-top: 20px; border-top: 1px solid var(--border); }
+.stats-nota { font-size: 11.5px; font-weight: 300; color: var(--text-muted); line-height: 1.6; margin-top: 10px; }
+</style>
+</head>
+<body>
+
+<div class="login-screen" id="loginScreen">
+  <div class="login-title">el nostre mapa</div>
+  <div class="login-form">
+    <div class="login-user-btns">
+      <button class="login-user-btn" id="btnJana" onclick="seleccionarUsuari('jana')">Jana</button>
+      <button class="login-user-btn" id="btnElia" onclick="seleccionarUsuari('elia')">Èlia</button>
+    </div>
+    <input type="password" class="login-input" id="loginInput" placeholder="contrasenya" onkeydown="if(event.key==='Enter') ferLogin()">
+    <button class="login-btn" onclick="ferLogin()">Entrar</button>
+    <div class="login-error" id="loginError"></div>
+  </div>
+</div>
+
+<div class="loading" id="loading">
+  <div class="loading-title">el nostre mapa</div>
+  <div class="loading-sub">carregant...</div>
+</div>
+
+<header>
+  <button class="dies-boc" id="diesBoc" onclick="alternarDies()" title="Tocar per canviar el format">
+    <div class="dies-num" id="diesNum">—</div>
+    <div class="dies-label" id="diesLabel">dies juntes</div>
+  </button>
+  <button class="user-badge" id="userBadge" onclick="ferLogout()"></button>
+</header>
+
+<div id="map"></div>
+
+<nav class="barra">
+  <button class="barra-btn" onclick="obrirLlocs()" title="Els nostres llocs" aria-label="Llocs">
+    <span class="barra-ic" data-icona="lloc"></span>
+  </button>
+  <button class="barra-btn" onclick="obrirGraella()" title="Tots els records" aria-label="Records">
+    <span class="barra-ic" data-icona="graella"></span>
+  </button>
+  <button class="barra-btn barra-nou" onclick="nouRecord()" title="Nou record" aria-label="Nou record">
+    <span class="barra-cercle" data-icona="mes"></span>
+  </button>
+  <button class="barra-btn" onclick="sorpresa()" title="Portar-me a un record a l'atzar" aria-label="Sorpresa">
+    <span class="barra-ic" data-icona="estrella"></span>
+  </button>
+  <button class="barra-btn" onclick="obrirStats()" title="Les nostres dades" aria-label="Dades">
+    <span class="barra-ic" data-icona="dades"></span>
+  </button>
+</nav>
+<div class="ubi-cercador" id="ubiCercador">
+  <div class="ubi-cerca-fila">
+    <button class="btn-icon" onclick="cancelarPicking()" title="Cancel·lar" data-icona="tancar"></button>
+    <input type="text" id="inputBuscar" placeholder="Adreça, lloc o coordenades"
+           enterkeyhint="search" autocomplete="off" autocorrect="off"
+           onkeydown="if(event.key==='Enter'){event.preventDefault();ferCerca();}">
+    <button class="btn-icon" onclick="anarAOnSoc()" title="On soc ara" data-icona="mira"></button>
+  </div>
+  <div class="ubi-resultats" id="resultatsCerca"></div>
+</div>
+<div class="ubi-creu" id="ubiCreu"><div class="ubi-creu-punt"></div><div class="ubi-creu-ombra"></div></div>
+<div class="ubi-peu" id="ubiPeu">
+  <div class="ubi-peu-nom" id="ubiPeuNom">Mou el mapa per triar el punt</div>
+  <button class="btn-save" onclick="confirmarUbicacio()">Fer servir aquest punt</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- ── Formulari de record ── -->
+<div class="modal-overlay" id="modalRecord">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="tancarCapa('modalRecord')">×</button>
+    <div class="modal-title" id="modalRecordTitol">Nou record</div>
+
+    <div class="foto-previa" id="fotoPrevia" style="display:none"><img id="fotoPreviaImg" alt=""></div>
+    <div class="photo-upload-area" id="zonaPujada">
+      <input type="file" accept="image/*" id="inputFotos" onchange="fotosSeleccionades(event)">
+      <div class="photo-upload-text" id="textPujada">Tria una foto o fes-ne una</div>
+    </div>
+    <div class="foto-accions" id="fotoAccions" style="display:none">
+      <button type="button" class="enllac-btn" onclick="document.getElementById('inputFotos').click()">Canviar la foto</button>
+      <button type="button" class="enllac-btn perill" onclick="treureFoto()">Treure-la</button>
+    </div>
+
+    <input type="text" id="inputTitol" class="camp-titol" style="display:none" placeholder="Un títol">
+    <textarea id="inputText" class="camp-text" placeholder="Què va passar aquí..."></textarea>
+    <button type="button" class="enllac-btn" id="btnAfegirTitol" onclick="mostrarCampTitol()">+ Afegir un títol</button>
+
+    <div class="fitxa">
+      <div class="fila-dada" id="filaData">
+        <span class="fila-etiqueta">Data</span>
+        <span class="fila-valor" id="valorData">Sense data</span>
+        <input type="date" id="inputData" onchange="pintarData()">
+      </div>
+      <button type="button" class="fila-dada" onclick="triarUbicacioAlMapa()">
+        <span class="fila-etiqueta">Ubicació</span>
+        <span class="fila-valor" id="valorUbi">Cap encara</span>
+      </button>
+      <button type="button" class="fila-dada" onclick="obrirTriarLloc()">
+        <span class="fila-etiqueta">Lloc</span>
+        <span class="fila-valor" id="valorLloc">Cap</span>
+      </button>
+      <button type="button" class="fila-dada" onclick="alternarUsuari()">
+        <span class="fila-etiqueta">Qui</span>
+        <span class="fila-valor" id="valorUsuari">—</span>
+      </button>
+    </div>
+
+    <div class="suggeriments" id="suggeriments" style="display:none">
+      <div class="sug-titol">A prop d'aquí</div>
+      <div class="sug-chips" id="sugChips"></div>
+    </div>
+
+    <div class="peu-desar">
+      <button class="btn-save" id="btnDesarRecord" onclick="desarRecord()">Desar record</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Formulari de lloc ── -->
+<div class="modal-overlay" id="modalLloc">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="tancarCapa('modalLloc')">×</button>
+    <div class="modal-title" id="modalLlocTitol">Editar lloc</div>
+    <input type="hidden" id="editLlocId">
+    <div class="form-group">
+      <label>Nom del lloc</label>
+      <input type="text" id="inputLlocNom" placeholder="Ex. Casa meva">
+    </div>
+    <div class="form-group">
+      <label>Descripció (opcional)</label>
+      <textarea id="inputLlocDesc" placeholder="Què és aquest lloc per a vosaltres..."></textarea>
+    </div>
+    <div class="form-group" id="grupPortada">
+      <label>Portada</label>
+      <button class="btn-ghost" id="btnPortadaAleatoria" onclick="alternarPortadaAleatoria()">Portada aleatòria</button>
+    </div>
+    <div class="form-group">
+      <label>Posició al mapa</label>
+      <div class="ubi-box">
+        <div class="ubi-estat" id="llocUbiEstat"></div>
+        <div class="ubi-btns">
+          <button class="mini-btn" onclick="moureLlocAlMapa()">Moure al mapa</button>
+          <button class="mini-btn" onclick="centrarAutomatic()">Centrar sol</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn-save" onclick="desarLloc()">Desar canvis</button>
+    <div style="margin-top:14px;display:flex;justify-content:flex-end;">
+      <button class="btn-esborrar-lloc" onclick="eliminarLloc()" title="Eliminar aquest lloc" data-icona="paperera"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Sheet: agrupar en un lloc ── -->
+<div class="modal-overlay" id="modalAgrupar">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="tancarCapa('modalAgrupar')">×</button>
+    <div class="modal-title">Crear un lloc aquí</div>
+    <p style="font-size:13px;font-weight:300;line-height:1.65;color:var(--text-muted);margin-bottom:16px;" id="agruparText"></p>
+    <div class="form-group">
+      <label>Nom del lloc</label>
+      <input type="text" id="inputAgruparNom" placeholder="Ex. Casa meva">
+    </div>
+    <button class="btn-save" onclick="confirmarAgrupar()">Crear lloc</button>
+    <div style="height:8px"></div>
+    <button class="btn-ghost" onclick="tancarCapa('modalAgrupar')">Ara no</button>
+  </div>
+</div>
+
+<!-- ── Sheet: moure record ── -->
+<div class="modal-overlay" id="modalMoure">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="tancarCapa('modalMoure')">×</button>
+    <div class="modal-title">Moure el record</div>
+    <div id="moureLlista"></div>
+  </div>
+</div>
+
+<!-- ── Sheet: triar un lloc existent ── -->
+<div class="modal-overlay" id="modalTriarLloc">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="tancarCapa('modalTriarLloc')">×</button>
+    <div class="modal-title">Triar un lloc</div>
+    <div id="triarLlocLlista"></div>
+  </div>
+</div>
+
+<!-- ── Visor ── -->
+<div class="visor" id="visor">
+  <div class="visor-caixa">
+    <div class="visor-top">
+      <div class="visor-cap-col">
+        <div class="visor-cap">
+          <div class="visor-titol" id="visorTitol"></div>
+          <button class="btn-titol" id="btnEditarLloc" onclick="editarLlocActual()" title="Editar aquest lloc" data-icona="llapis"></button>
+        </div>
+        <div class="visor-sub" id="visorSub"></div>
+        <div class="visor-desc" id="visorDesc"></div>
+      </div>
+      <div class="visor-top-btns">
+        <button class="btn-icon" id="btnVeureTot" onclick="veureTotDelLloc()" title="Veure totes les fotos" data-icona="graella"></button>
+        <button class="btn-icon" onclick="afegirRecordAqui()" title="Afegir un record aquí" data-icona="mes"></button>
+        <button class="btn-icon" onclick="tancarCapa('visor')" title="Tancar" data-icona="tancar"></button>
+      </div>
+    </div>
+    <div class="visor-mig" id="visorMig">
+      <button class="pila-fletxa esq" onclick="passarPila(-1)" aria-label="Anterior">‹</button>
+      <div class="visor-pila" id="visorPila"></div>
+      <button class="pila-fletxa dre" onclick="passarPila(1)" aria-label="Següent">›</button>
+    </div>
+    <div class="visor-dots" id="visorDots"></div>
+    <div class="visor-info" id="visorInfo"></div>
+  </div>
+</div>
+
+<!-- ── Lightbox ── -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="tancarCapa('lightbox')">×</button>
+  <img id="lightboxImg" alt="">
+  <div class="lightbox-hint">Pessiga per fer zoom · toca dos cops</div>
+</div>
+
+<!-- ── Tots els records ── -->
+<div class="pantalla" id="pantallaGraella">
+  <div class="pantalla-header">
+    <div class="pantalla-header-top">
+      <button class="pantalla-back" onclick="tancarCapa('pantallaGraella')" title="Tornar" data-icona="enrere"></button>
+      <div class="pantalla-titol" id="graellaTitol">tots els records</div>
+    </div>
+    <div class="filtres">
+      <span class="filtre-label">Ordenar per</span>
+      <select class="filtre-select" id="ordreCamp" onchange="renderitzarGraella()">
+        <option value="data">data del record</option>
+        <option value="creatEl">data d'afegit</option>
+        <option value="usuari">persona</option>
+      </select>
+      <select class="filtre-select" id="ordreDir" onchange="renderitzarGraella()">
+        <option value="desc">&#8595; recent primer</option>
+        <option value="asc">&#8593; antic primer</option>
+      </select>
+      <button class="filtre-btn" id="filtreJana" onclick="alternarFiltre('jana')">Jana</button>
+      <button class="filtre-btn" id="filtreElia" onclick="alternarFiltre('elia')">Èlia</button>
+      <span class="filtre-count" id="graellaCount"></span>
+    </div>
+  </div>
+  <div class="pantalla-scroll">
+    <div class="graella-grid" id="graellaGrid"></div>
+  </div>
+</div>
+
+<!-- ── Llocs ── -->
+<div class="pantalla" id="pantallaLlocs">
+  <div class="pantalla-header">
+    <div class="pantalla-header-top">
+      <button class="pantalla-back" onclick="tancarCapa('pantallaLlocs')" title="Tornar" data-icona="enrere"></button>
+      <div class="pantalla-titol">els nostres llocs</div>
+    </div>
+  </div>
+  <div class="pantalla-scroll" id="llocsScroll"></div>
+</div>
+
+<!-- ── Estadístiques ── -->
+<div class="pantalla" id="pantallaStats">
+  <div class="pantalla-header">
+    <div class="pantalla-header-top">
+      <button class="pantalla-back" onclick="tancarCapa('pantallaStats')" title="Tornar" data-icona="enrere"></button>
+      <div class="pantalla-titol">les nostres estadístiques</div>
+    </div>
+  </div>
+  <div class="pantalla-scroll" id="statsScroll"></div>
+</div>
+
+<!-- ── Confirmació ── -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-text" id="confirmText"></div>
+    <div class="confirm-btns" id="confirmBtns"></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════
+   EL NOSTRE MAPA
+   Model de dades:
+     records/{id}  -> { lat, lng, titol, text, data, usuari, llocId, miniatura, teFoto, creatEl }
+     fotos/{id}    -> { foto }            (la foto grossa, es baixa només quan s'obre)
+     llocs/{id}    -> { nom, desc, lat, lng, centreManual, portadaRecordId, portadaAleatoria, v:2 }
+   Un record pot viure sol (llocId = null) o dins d'un lloc.
+   Un lloc sempre té 2 o més records: si en queda un, es desfà sol.
+   ═══════════════════════════════════════════════ */
+
+firebase.initializeApp({
+  apiKey: "AIzaSyBprZ3QdL8RPwNH62cqUZA9fge5ylggLO8",
+  authDomain: "mapa-b7373.firebaseapp.com",
+  projectId: "mapa-b7373",
+  storageBucket: "mapa-b7373.firebasestorage.app",
+  messagingSenderId: "532393871600",
+  appId: "1:532393871600:web:ccd5af66ecbfdb1df41a35"
+});
+var db = firebase.firestore();
+var auth = firebase.auth();
+try { db.enablePersistence({ synchronizeTabs: true }).catch(function(){}); } catch(e) {}
+// el manifest (icona d'app) només funciona servit per http/https, no obrint el fitxer a pèl
+if (location.protocol === 'http:' || location.protocol === 'https:') {
+  var lk = document.createElement('link');
+  lk.rel = 'manifest'; lk.href = 'manifest.json';
+  document.head.appendChild(lk);
+}
+
+var DATA_INICI = '2024-09-20';
+var RADI_AGRUPACIO = 120;   // metres: a quina distància et proposa agrupar
+var RADI_SUGGERIMENT = 400; // metres: a quina distància et suggereix llocs existents
+var RADI_PILA = 40;         // metres: fins on es considera "el mateix punt" al mapa
+
+/* ── ESTAT ── */
+var usuariActual = null, inicialitzatJa = false;
+var map = null, clusterGroup = null, markers = {};
+var recordsData = {}, llocData = {};
+var fotoCache = {};
+var picking = null;           // 'record' | 'lloc'
+var esborranyFotos = [];      // fotos preparades del formulari
+var formCtx = {};             // context del formulari de record
+var visorCtx = null;
+var capes = [];
+
+/* ── LOGIN ── */
+var usuariSeleccionat = null;
+function seleccionarUsuari(nom) {
+  usuariSeleccionat = nom;
+  document.getElementById('btnJana').classList.toggle('selected', nom === 'jana');
+  document.getElementById('btnElia').classList.toggle('selected', nom === 'elia');
+  document.getElementById('loginInput').focus();
+}
+function ferLogin() {
+  if (!usuariSeleccionat) { document.getElementById('loginError').textContent = 'Selecciona qui ets'; return; }
+  var pw = document.getElementById('loginInput').value;
+  if (!pw) { document.getElementById('loginError').textContent = 'Escriu la contrasenya'; return; }
+  document.getElementById('loginError').textContent = '';
+  auth.signInWithEmailAndPassword(usuariSeleccionat + '@nostre.app', pw)
+    .catch(function() {
+      document.getElementById('loginError').textContent = 'Contrasenya incorrecta';
+      document.getElementById('loginInput').value = '';
+    });
+}
+function ferLogout() {
+  confirmar('Tancar la sessió?', [
+    { text: 'Tancar sessió', tipus: 'perill', valor: true },
+    { text: 'Quedar-me', tipus: 'neutre', valor: false }
+  ]).then(function(si) { if (si) auth.signOut(); });
+}
+auth.onAuthStateChanged(function(user) {
+  if (user) {
+    document.getElementById('loginScreen').classList.add('hidden');
+    usuariActual = user.email.split('@')[0];
+    document.getElementById('userBadge').textContent = usuariActual;
+    inicialitzar();
+  } else {
+    usuariActual = null; inicialitzatJa = false;
+    document.getElementById('loginScreen').classList.remove('hidden');
+    document.getElementById('loginInput').value = '';
+    document.getElementById('loginError').textContent = '';
+    usuariSeleccionat = null;
+    document.getElementById('btnJana').classList.remove('selected');
+    document.getElementById('btnElia').classList.remove('selected');
+  }
+});
+
+/* ── CAPES I BOTÓ ENRERE ──
+   Cada finestra que s'obre afegeix una entrada a l'historial, així el botó
+   enrere del mòbil tanca la finestra en comptes de sortir de l'app. */
+try { history.replaceState({ d: 0 }, ''); } catch(e) {}
+function obrirCapa(nom, onTancar) {
+  var el = document.getElementById(nom);
+  el.classList.add('active');
+  capes.push({ nom: nom, onTancar: onTancar });
+  // cada finestra que s'obre queda per sobre de l'anterior, sigui del tipus que sigui
+  el.style.zIndex = 3000 + capes.length * 100;
+  try { history.pushState({ d: capes.length }, ''); } catch(e) {}
+}
+function tancarCapaDom(capa) {
+  var el = document.getElementById(capa.nom);
+  el.classList.remove('active');
+  el.style.zIndex = '';
+  if (capa.onTancar) capa.onTancar();
+}
+function tancarCapa(nom) {
+  var idx = -1;
+  for (var i = capes.length - 1; i >= 0; i--) if (capes[i].nom === nom) { idx = i; break; }
+  if (idx === -1) { document.getElementById(nom).classList.remove('active'); return; }
+  try { history.go(-(capes.length - idx)); }
+  catch(e) { while (capes.length > idx) tancarCapaDom(capes.pop()); }
+}
+window.addEventListener('popstate', function(e) {
+  var d = (e.state && e.state.d) ? e.state.d : 0;
+  while (capes.length > d) tancarCapaDom(capes.pop());
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && capes.length) tancarCapa(capes[capes.length - 1].nom);
+});
+// tancar tocant el fons dels modals
+['modalRecord','modalLloc','modalAgrupar','modalMoure','modalTriarLloc'].forEach(function(id) {
+  document.getElementById(id).addEventListener('click', function(e) {
+    if (e.target === this) tancarCapa(id);
+  });
+});
+
+/* ── DIES JUNTES ── */
+var diesDetallat = false;
+try { diesDetallat = localStorage.getItem('diesDetallat') === '1'; } catch(e) {}
+function duracioDetallada(inici, ara) {
+  var anys = ara.getFullYear() - inici.getFullYear();
+  var mesos = ara.getMonth() - inici.getMonth();
+  var dies = ara.getDate() - inici.getDate();
+  if (dies < 0) {
+    mesos--;
+    dies += new Date(ara.getFullYear(), ara.getMonth(), 0).getDate();
+  }
+  if (mesos < 0) { anys--; mesos += 12; }
+  var parts = [];
+  if (anys) parts.push(anys + (anys === 1 ? ' any' : ' anys'));
+  if (mesos) parts.push(mesos + (mesos === 1 ? ' mes' : ' mesos'));
+  if (dies || !parts.length) parts.push(dies + (dies === 1 ? ' dia' : ' dies'));
+  if (parts.length === 1) return parts[0];
+  return parts.slice(0, -1).join(', ') + ' i ' + parts[parts.length - 1];
+}
+function pintarDies() {
+  var inici = new Date(DATA_INICI), ara = new Date();
+  var num = document.getElementById('diesNum'), etiqueta = document.getElementById('diesLabel');
+  if (diesDetallat) {
+    num.textContent = duracioDetallada(inici, ara);
+    num.classList.add('llarg');
+    etiqueta.textContent = 'juntes';
+  } else {
+    num.textContent = Math.floor((ara - inici) / 86400000);
+    num.classList.remove('llarg');
+    etiqueta.textContent = 'dies juntes';
+  }
+}
+function alternarDies() {
+  diesDetallat = !diesDetallat;
+  try { localStorage.setItem('diesDetallat', diesDetallat ? '1' : '0'); } catch(e) {}
+  pintarDies();
+}
+
+/* ── ICONES ── */
+var ICONES = {
+  lloc: '<path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/>',
+  graella: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
+  mes: '<path d="M12 5v14M5 12h14"/>',
+  estrella: '<path d="M12 3.5l1.9 5.3 5.6 1.7-5.6 1.7L12 17.5l-1.9-5.3L4.5 10.5l5.6-1.7z"/>',
+  dades: '<path d="M6 20v-7M12 20V4M18 20v-4"/>',
+  llapis: '<path d="M4 20.5l4-1L20 7.5a2.1 2.1 0 0 0-3-3L5 16.5z"/>',
+  tancar: '<path d="M6 6l12 12M18 6L6 18"/>',
+  enrere: '<path d="M19 12H5M12 19l-7-7 7-7"/>',
+  paperera: '<path d="M4 7h16M10 7V5h4v2M6.5 7l.8 12.2h9.4L17.5 7"/>',
+  mira: '<circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>'
+};
+function pintarIcones(arrel) {
+  (arrel || document).querySelectorAll('[data-icona]').forEach(function(el) {
+    var n = el.dataset.icona;
+    if (!ICONES[n] || el.querySelector('svg')) return;
+    el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICONES[n] + '</svg>';
+  });
+}
+pintarIcones();
+
+/* ── UTILS ── */
+function mostrarToast(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._t); t._t = setTimeout(function() { t.classList.remove('show'); }, 2600);
+}
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function nomUsuari(u) {
+  if (!u) return '';
+  if (u === 'elia') return 'Èlia';
+  return u.charAt(0).toUpperCase() + u.slice(1);
+}
+function fmtData(d) {
+  if (!d) return '';
+  var parts = String(d).split('-');
+  var noms = ['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+  if (parts.length === 3) {
+    var mes = noms[parseInt(parts[1],10)-1];
+    var prep = 'aeiou'.indexOf(mes.charAt(0)) >= 0 ? " d'" : ' de ';
+    return parseInt(parts[2],10) + prep + mes + ' de ' + parts[0];
+  }
+  return d;
+}
+function fmtDataCurta(d) {
+  if (!d) return '';
+  var p = String(d).split('-');
+  var noms = ['gen','feb','mar','abr','mai','jun','jul','ago','set','oct','nov','des'];
+  if (p.length === 3) return p[2] + ' ' + noms[parseInt(p[1],10)-1] + ' ' + p[0];
+  return d;
+}
+function avuiISO(d) {
+  d = d || new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+function distancia(a, b) { // metres
+  var R = 6371000, dLat = (b.lat-a.lat)*Math.PI/180, dLng = (b.lng-a.lng)*Math.PI/180;
+  var la1 = a.lat*Math.PI/180, la2 = b.lat*Math.PI/180;
+  var x = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.sin(dLng/2)*Math.sin(dLng/2)*Math.cos(la1)*Math.cos(la2);
+  return 2*R*Math.atan2(Math.sqrt(x), Math.sqrt(1-x));
+}
+function fmtDistancia(m) { return m < 1000 ? Math.round(m) + ' m' : (m/1000).toFixed(1) + ' km'; }
+function confirmar(text, botons) {
+  return new Promise(function(resolve) {
+    var ov = document.getElementById('confirmOverlay');
+    document.getElementById('confirmText').textContent = text;
+    var cont = document.getElementById('confirmBtns');
+    cont.innerHTML = '';
+    botons.forEach(function(b) {
+      var el = document.createElement('button');
+      el.className = 'confirm-btn ' + (b.tipus || 'neutre');
+      el.textContent = b.text;
+      el.onclick = function() { ov.classList.remove('active'); resolve(b.valor); };
+      cont.appendChild(el);
+    });
+    ov.classList.add('active');
+  });
+}
+
+/* ── DADES DERIVADES ── */
+function recordsDeLloc(llocId) {
+  var out = [];
+  Object.keys(recordsData).forEach(function(id) {
+    if (recordsData[id].llocId === llocId) out.push(id);
+  });
+  return ordenarRecords(out);
+}
+function ordenarRecords(ids) {
+  return ids.sort(function(a, b) {
+    var ra = recordsData[a], rb = recordsData[b];
+    var da = ra.data || '', dbb = rb.data || '';
+    if (da && dbb && da !== dbb) return da < dbb ? -1 : 1;
+    if (da && !dbb) return -1;
+    if (!da && dbb) return 1;
+    return msDe(ra.creatEl) - msDe(rb.creatEl);
+  });
+}
+function msDe(t) {
+  if (!t) return 0;
+  if (t.toDate) return t.toDate().getTime();
+  return new Date(t).getTime() || 0;
+}
+function centreLloc(id, recs) {
+  var d = llocData[id];
+  if (d && d.centreManual && typeof d.lat === 'number') return { lat: d.lat, lng: d.lng };
+  recs = recs || recordsDeLloc(id);
+  var la = 0, ln = 0, n = 0;
+  recs.forEach(function(rid) {
+    var r = recordsData[rid];
+    if (typeof r.lat === 'number') { la += r.lat; ln += r.lng; n++; }
+  });
+  if (n === 0) return { lat: (d && d.lat) || 41.5, lng: (d && d.lng) || 2.0 };
+  return { lat: la/n, lng: ln/n };
+}
+/* Al mapa, els records es mostren al seu punt real. Els que comparteixen punt
+   (i grup) es dibuixen com una pila; el lloc només és l'etiqueta que els uneix. */
+function agrupacionsMapa() {
+  var grups = [];
+  Object.keys(recordsData).forEach(function(id) {
+    var r = recordsData[id];
+    if (typeof r.lat !== 'number') return;
+    var meu = r.llocId || null, grup = null;
+    for (var i = 0; i < grups.length; i++) {
+      if (grups[i].llocId === meu && distancia(grups[i], r) <= RADI_PILA) { grup = grups[i]; break; }
+    }
+    if (!grup) { grup = { lat: r.lat, lng: r.lng, llocId: meu, ids: [] }; grups.push(grup); }
+    grup.ids.push(id);
+  });
+  grups.forEach(function(g) { g.ids = ordenarRecords(g.ids); });
+  return grups;
+}
+function idsDelPunt(punt, llocId) {
+  var out = [];
+  Object.keys(recordsData).forEach(function(id) {
+    var r = recordsData[id];
+    if ((r.llocId || null) !== (llocId || null) || typeof r.lat !== 'number') return;
+    if (distancia(punt, r) <= RADI_PILA) out.push(id);
+  });
+  return ordenarRecords(out);
+}
+function grupDeRecord(id) {
+  var r = recordsData[id];
+  if (!r || typeof r.lat !== 'number') return null;
+  return { lat: r.lat, lng: r.lng, llocId: r.llocId || null, ids: idsDelPunt(r, r.llocId || null) };
+}
+function portadaDeGrup(g) {
+  var d = g.llocId ? (llocData[g.llocId] || {}) : {};
+  var ambFoto = g.ids.filter(function(id) { return recordsData[id].miniatura; });
+  if (!ambFoto.length) return null;
+  if (d.portadaAleatoria) return ambFoto[Math.floor(Math.random() * ambFoto.length)];
+  if (d.portadaRecordId && ambFoto.indexOf(d.portadaRecordId) !== -1) return d.portadaRecordId;
+  return ambFoto[0];
+}
+function portadaDeLloc(id, recs) {
+  var d = llocData[id] || {};
+  recs = recs || recordsDeLloc(id);
+  var ambFoto = recs.filter(function(r) { return recordsData[r].miniatura; });
+  if (!ambFoto.length) return null;
+  if (d.portadaAleatoria) return ambFoto[Math.floor(Math.random()*ambFoto.length)];
+  if (d.portadaRecordId && recordsData[d.portadaRecordId] && recordsData[d.portadaRecordId].llocId === id) return d.portadaRecordId;
+  return ambFoto[0];
+}
+
+/* ── INICI ── */
+function inicialitzar() {
+  if (inicialitzatJa) return;
+  inicialitzatJa = true;
+  pintarDies();
+  map = L.map('map', { center: [41.5, 2.0], zoom: 7, zoomControl: true });
+  // CARTO ara demana API key; fem servir Esri Light Gray (sense clau): base + etiquetes
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: '© Esri, HERE, Garmin, © OpenStreetMap', maxNativeZoom: 16, maxZoom: 19
+  }).addTo(map);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxNativeZoom: 16, maxZoom: 19
+  }).addTo(map);
+  map.attributionControl.setPosition('bottomleft');
+  clusterGroup = L.markerClusterGroup({
+    maxClusterRadius: 45, spiderfyOnMaxZoom: true, showCoverageOnHover: false,
+    iconCreateFunction: function(cluster) {
+      // sumem els records de tot el que s'ha fusionat, no el nombre de pins
+      var n = 0;
+      cluster.getAllChildMarkers().forEach(function(m) { n += (m.options.pes || 1); });
+      return iconBombolla(n);
+    }
+  });
+  map.addLayer(clusterGroup);
+  map.on('click', function(e) {
+    if (!picking) return;
+    map.panTo(e.latlng, { animate: true });
+  });
+  map.on('moveend', function() { if (picking) refrescarPeuUbicacio(); });
+  var zoomAnterior = map.getZoom();
+  map.on('zoomend', function() {
+    var z = map.getZoom();
+    if ((z >= 12) !== (zoomAnterior >= 12)) refrescarMapa();
+    zoomAnterior = z;
+  });
+  escoltarDades();
+}
+
+function acabarPicking() {
+  picking = null;
+  clearTimeout(timerAdreca);
+  document.body.classList.remove('picking');
+  document.getElementById('resultatsCerca').innerHTML = '';
+}
+function cancelarPicking() {
+  var quin = picking;
+  acabarPicking();
+  if (quin === 'record') obrirCapa('modalRecord');
+  if (quin === 'lloc') obrirCapa('modalLloc');
+}
+
+
+/* ── ESCOLTAR LA BASE DE DADES ── */
+var primeraCarrega = { records: false, llocs: false };
+function escoltarDades() {
+  db.collection('records').onSnapshot(function(snap) {
+    snap.docChanges().forEach(function(c) {
+      if (c.type === 'removed') delete recordsData[c.doc.id];
+      else recordsData[c.doc.id] = c.doc.data();
+    });
+    primeraCarrega.records = true;
+    dadesCanviades();
+  }, function(err) { console.error(err); mostrarToast('No es poden llegir els records'); });
+
+  db.collection('llocs').onSnapshot(function(snap) {
+    snap.docChanges().forEach(function(c) {
+      if (c.type === 'removed') delete llocData[c.doc.id];
+      else llocData[c.doc.id] = c.doc.data();
+    });
+    primeraCarrega.llocs = true;
+    dadesCanviades();
+  }, function(err) { console.error(err); });
+}
+function dadesCanviades() {
+  if (primeraCarrega.records && primeraCarrega.llocs) {
+    document.getElementById('loading').classList.add('hidden');
+    netejarDadesAntigues();
+  }
+  refrescarMapa();
+  if (document.getElementById('pantallaGraella').classList.contains('active')) renderitzarGraella();
+  if (document.getElementById('pantallaLlocs').classList.contains('active')) renderitzarLlocs();
+  if (document.getElementById('visor').classList.contains('active')) refrescarVisor();
+}
+
+/* ── MAPA: PINS ── */
+var timerMapa = null;
+function refrescarMapa() {
+  if (!map) return;
+  clearTimeout(timerMapa);
+  timerMapa = setTimeout(pintarMapa, 90);
+}
+function iconPunt() {
+  return L.divIcon({ className: '', html: '<div class="custom-pin"></div>', iconSize: [12,12], iconAnchor: [6,6] });
+}
+function iconBombolla(n) {
+  return L.divIcon({ className: '', html: '<div class="bombolla">' + n + '</div>', iconSize: [34,34], iconAnchor: [17,17] });
+}
+function iconFoto(miniatura, comptador) {
+  var interior = miniatura ? '<img src="' + miniatura + '" alt="">' : '<span>✦</span>';
+  var html = '<div class="foto-pin' + (comptador ? ' pila' : '') + '">' +
+             '<div class="foto-pin-wrap">' + interior + '</div>' +
+             (comptador ? '<div class="pin-count">' + comptador + '</div>' : '') + '</div>';
+  return L.divIcon({ className: '', html: html, iconSize: [52,52], iconAnchor: [26,26] });
+}
+function pintarMapa() {
+  if (!map || !clusterGroup) return;
+  clusterGroup.clearLayers();
+  markers = {};
+  var gran = map.getZoom() >= 12;
+  agrupacionsMapa().forEach(function(g, i) {
+    var n = g.ids.length, icona;
+    if (gran) {
+      var p = portadaDeGrup(g);
+      icona = iconFoto(p ? recordsData[p].miniatura : null, n > 1 ? n : 0);
+    } else icona = n > 1 ? iconBombolla(n) : iconPunt();
+    var m = L.marker([g.lat, g.lng], { icon: icona, pes: n });
+    m.on('click', function() { obrirVisorPunt(g); });
+    clusterGroup.addLayer(m); markers['G' + i] = m;
+  });
+}
+function sorpresa() {
+  var ids = Object.keys(recordsData);
+  if (!ids.length) { mostrarToast('Encara no hi ha cap record'); return; }
+  var id = ids[Math.floor(Math.random()*ids.length)];
+  var r = recordsData[id];
+  if (typeof r.lat === 'number') map.setView([r.lat, r.lng], 14, { animate: true });
+  setTimeout(function() {
+    var g = grupDeRecord(id);
+    if (g) obrirVisorPunt(g, id); else obrirVisorRecord(id);
+  }, 700);
+}
+
+/* ═══ FOTOS: llegir, comprimir, treure data i ubicació ═══ */
+function carregarImatge(file) {
+  return new Promise(function(resolve, reject) {
+    if (window.createImageBitmap) {
+      createImageBitmap(file, { imageOrientation: 'from-image' })
+        .then(resolve)
+        .catch(function() { carregarAmbImg(file).then(resolve, reject); });
+    } else carregarAmbImg(file).then(resolve, reject);
+  });
+}
+function carregarAmbImg(src) {
+  return new Promise(function(resolve, reject) {
+    var img = new Image();
+    var url = (typeof src === 'string') ? src : URL.createObjectURL(src);
+    img.onload = function() { resolve(img); };
+    img.onerror = reject;
+    img.src = url;
+  });
+}
+function redimensionar(imatge, maxCostat, qualitat) {
+  var w = imatge.width, h = imatge.height;
+  var escala = Math.min(1, maxCostat / Math.max(w, h));
+  w = Math.round(w * escala); h = Math.round(h * escala);
+  var canvas = document.createElement('canvas');
+  canvas.width = w; canvas.height = h;
+  var ctx = canvas.getContext('2d');
+  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+  ctx.drawImage(imatge, 0, 0, w, h);
+  return canvas.toDataURL('image/jpeg', qualitat);
+}
+function comprimirFoto(imatge) {
+  // la grossa: sota el límit d'un document de la base de dades
+  var costat = 1400, q = 0.78, out = redimensionar(imatge, costat, q);
+  while (out.length > 900000 && costat > 600) { costat -= 200; q -= 0.04; out = redimensionar(imatge, costat, q); }
+  return out;
+}
+function comprimirMiniatura(imatge) { return redimensionar(imatge, 240, 0.62); }
+
+function dadesExif(file) {
+  return new Promise(function(resolve) {
+    var resultat = { data: null, lat: null, lng: null };
+    var acabar = function() {
+      if (!resultat.data && file.lastModified) resultat.data = avuiISO(new Date(file.lastModified));
+      resolve(resultat);
+    };
+    if (!window.exifr) return acabar();
+    exifr.parse(file, { tiff: true, ifd0: true, exif: true, gps: true }).then(function(d) {
+      if (d) {
+        var quan = d.DateTimeOriginal || d.CreateDate || d.ModifyDate;
+        if (quan instanceof Date && !isNaN(quan)) resultat.data = avuiISO(quan);
+        if (typeof d.latitude === 'number' && typeof d.longitude === 'number') {
+          resultat.lat = d.latitude; resultat.lng = d.longitude;
+        }
+      }
+      acabar();
+    }).catch(acabar);
+  });
+}
+
+function fotosSeleccionades(event) {
+  var files = Array.prototype.slice.call(event.target.files || []);
+  if (!files.length) return;
+  files = files.slice(0, 1);      // una foto per record
+  esborranyFotos = [];
+  var text = document.getElementById('textPujada');
+  var fetes = 0;
+  text.textContent = 'Preparant fotos... 0/' + files.length;
+  var cua = files.reduce(function(p, file) {
+    return p.then(function() {
+      return Promise.all([carregarImatge(file), dadesExif(file)]).then(function(res) {
+        var img = res[0], exif = res[1];
+        esborranyFotos.push({
+          foto: comprimirFoto(img), miniatura: comprimirMiniatura(img),
+          data: exif.data, lat: exif.lat, lng: exif.lng
+        });
+        if (img.close) img.close();
+        fetes++;
+        text.textContent = 'Preparant fotos... ' + fetes + '/' + files.length;
+      }).catch(function(e) { console.error(e); fetes++; });
+    });
+  }, Promise.resolve());
+
+  cua.then(function() {
+    event.target.value = '';
+    formCtx.treureFoto = false;
+    aplicarDadesDeFotos();
+    pintarFoto();
+  });
+}
+
+function aplicarDadesDeFotos() {
+  // data: agafem la de la primera foto si l'usuari no l'ha tocat
+  var camp = document.getElementById('inputData');
+  var primeraAmbData = esborranyFotos.find(function(f) { return f.data; });
+  if (primeraAmbData && (!camp.value || camp.value === formCtx.dataAuto)) {
+    camp.value = primeraAmbData.data;
+    formCtx.dataAuto = primeraAmbData.data;
+    pintarData();
+  }
+  // ubicació: la de la primera foto que en porti, si encara no n'hi ha cap de triada
+  var ambGps = esborranyFotos.find(function(f) { return typeof f.lat === 'number'; });
+  if (ambGps && (typeof formCtx.lat !== 'number' || formCtx.fontUbicacio === 'foto')) {
+    formCtx.lat = ambGps.lat; formCtx.lng = ambGps.lng; formCtx.fontUbicacio = 'foto';
+    formCtx.adreca = null;
+    buscarNomUbicacio();
+  }
+  pintarUbicacio();
+  calcularSuggeriments();
+}
+
+function pintarFoto() {
+  var previa = document.getElementById('fotoPrevia');
+  var img = document.getElementById('fotoPreviaImg');
+  var zona = document.getElementById('zonaPujada');
+  var accions = document.getElementById('fotoAccions');
+  var font = null;
+  if (esborranyFotos.length) font = esborranyFotos[0].miniatura;
+  else if (formCtx.mode === 'editar' && !formCtx.treureFoto && recordsData[formCtx.id] && recordsData[formCtx.id].miniatura) {
+    font = recordsData[formCtx.id].miniatura;
+  }
+  if (font) {
+    img.src = font;
+    previa.style.display = 'flex';
+    accions.style.display = 'flex';
+    zona.style.display = 'none';
+  } else {
+    previa.style.display = 'none';
+    accions.style.display = 'none';
+    zona.style.display = 'block';
+    document.getElementById('textPujada').textContent = 'Tria una foto o fes-ne una';
+  }
+}
+function treureFoto() {
+  esborranyFotos = [];
+  if (formCtx.mode === 'editar') formCtx.treureFoto = true;
+  document.getElementById('inputFotos').value = '';
+  pintarFoto();
+}
+
+/* ═══ UBICACIÓ ═══ */
+function pintarUbicacio() {
+  var v = document.getElementById('valorUbi');
+  if (typeof formCtx.lat !== 'number') {
+    v.className = 'fila-valor buit'; v.textContent = 'Cap encara'; return;
+  }
+  v.className = 'fila-valor';
+  v.textContent = formCtx.adreca || (formCtx.lat.toFixed(5) + ', ' + formCtx.lng.toFixed(5));
+}
+function pintarData() {
+  var camp = document.getElementById('inputData'), v = document.getElementById('valorData');
+  if (camp.value) { v.className = 'fila-valor'; v.textContent = fmtData(camp.value); }
+  else { v.className = 'fila-valor buit'; v.textContent = 'Sense data'; }
+}
+function alternarUsuari() {
+  var ara = document.getElementById('valorUsuari').dataset.usuari;
+  triarUsuariRecord(ara === 'jana' ? 'elia' : 'jana');
+}
+function mostrarCampTitol() {
+  var camp = document.getElementById('inputTitol');
+  camp.style.display = 'block';
+  document.getElementById('btnAfegirTitol').style.display = 'none';
+  camp.focus();
+}
+/* la ubicació de la foto o del GPS es converteix en nom */
+function buscarNomUbicacio() {
+  if (typeof formCtx.lat !== 'number') return;
+  var la = formCtx.lat, ln = formCtx.lng;
+  nomDeCoordenades(la, ln).then(function(nom) {
+    if (nom && formCtx.lat === la && formCtx.lng === ln) { formCtx.adreca = nom; pintarUbicacio(); }
+  });
+}
+function llegirCoordenades(text) {
+  var m = String(text).trim().match(/^(-?\d{1,3}(?:[.,]\d+)?)\s*[,;\s]\s*(-?\d{1,3}(?:[.,]\d+)?)$/);
+  if (!m) return null;
+  var la = parseFloat(m[1].replace(',', '.')), ln = parseFloat(m[2].replace(',', '.'));
+  if (isNaN(la) || isNaN(ln) || Math.abs(la) > 90 || Math.abs(ln) > 180) return null;
+  return { lat: la, lng: ln };
+}
+function ferCerca() {
+  var q = document.getElementById('inputBuscar').value.trim();
+  var cont = document.getElementById('resultatsCerca');
+  if (!q) return;
+  var coords = llegirCoordenades(q);
+  if (coords) { anarAlPunt(coords.lat, coords.lng); cont.innerHTML = ''; return; }
+  cont.innerHTML = '<div class="cerca-estat">Buscant...</div>';
+  var url = 'https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=ca&q=' + encodeURIComponent(q);
+  fetch(url).then(function(r) { return r.json(); }).then(function(res) {
+    if (!res || !res.length) {
+      cont.innerHTML = '<div class="cerca-estat">Cap resultat. Prova amb el poble o la ciutat al costat del nom.</div>';
+      return;
+    }
+    cont.innerHTML = res.map(function(x) {
+      var parts = (x.display_name || '').split(',');
+      var nom = parts.shift().trim();
+      return '<div class="cerca-fila" onclick="anarAlPunt(' + x.lat + ',' + x.lon + ')">' +
+        '<div class="cerca-nom">' + esc(nom) + '</div>' +
+        '<div class="cerca-sub">' + esc(parts.join(',').trim()) + '</div></div>';
+    }).join('');
+  }).catch(function() {
+    cont.innerHTML = '<div class="cerca-estat">No s\'ha pogut buscar. Revisa la connexió.</div>';
+  });
+}
+function anarAlPunt(lat, lng) {
+  document.getElementById('resultatsCerca').innerHTML = '';
+  document.getElementById('inputBuscar').blur();
+  map.setView([parseFloat(lat), parseFloat(lng)], Math.max(map.getZoom(), 16), { animate: true });
+}
+function anarAOnSoc() {
+  if (!navigator.geolocation) { mostrarToast('El navegador no dona la ubicació'); return; }
+  mostrarToast('Buscant on ets...');
+  navigator.geolocation.getCurrentPosition(function(pos) {
+    anarAlPunt(pos.coords.latitude, pos.coords.longitude);
+  }, function() { mostrarToast('No s\'ha pogut obtenir la ubicació'); }, { enableHighAccuracy: true, timeout: 12000 });
+}
+
+/* nom llegible d'unes coordenades */
+var memoriaAdreces = {};
+function nomDeCoordenades(lat, lng) {
+  var clau = lat.toFixed(4) + ',' + lng.toFixed(4);
+  if (memoriaAdreces[clau]) return Promise.resolve(memoriaAdreces[clau]);
+  var url = 'https://nominatim.openstreetmap.org/reverse?format=json&zoom=16&accept-language=ca&lat=' + lat + '&lon=' + lng;
+  return fetch(url).then(function(r) { return r.json(); }).then(function(d) {
+    var a = d && d.address ? d.address : {};
+    var poble = a.city || a.town || a.village || a.municipality || a.county || '';
+    var lloc = a.road || a.neighbourhood || a.suburb || a.hamlet || a.tourism || a.building || '';
+    var nom = [lloc, poble].filter(Boolean).join(', ');
+    if (!nom && d && d.display_name) nom = d.display_name.split(',').slice(0, 2).join(',').trim();
+    if (nom) memoriaAdreces[clau] = nom;
+    return nom || null;
+  }).catch(function() { return null; });
+}
+
+/* el peu del selector va dient on ets mentre mous el mapa */
+var timerAdreca = null, adrecaDelPunt = null;
+function refrescarPeuUbicacio() {
+  if (!picking || !map) return;
+  var c = map.getCenter();
+  adrecaDelPunt = null;
+  var peu = document.getElementById('ubiPeuNom');
+  peu.innerHTML = 'Buscant on és...';
+  clearTimeout(timerAdreca);
+  timerAdreca = setTimeout(function() {
+    var ara = map.getCenter();
+    nomDeCoordenades(ara.lat, ara.lng).then(function(nom) {
+      if (!picking) return;
+      adrecaDelPunt = nom;
+      peu.innerHTML = (nom ? esc(nom) : 'Un punt del mapa') +
+        '<span>' + ara.lat.toFixed(5) + ', ' + ara.lng.toFixed(5) + '</span>';
+    });
+  }, 700);
+}
+function confirmarUbicacio() {
+  var c = map.getCenter();
+  var quin = picking;
+  acabarPicking();
+  if (quin === 'lloc' && llocEditant) {
+    llocEditant.lat = c.lat; llocEditant.lng = c.lng; llocEditant.centreManual = true;
+    pintarUbicacioLloc();
+    obrirCapa('modalLloc');
+  } else {
+    formCtx.lat = c.lat; formCtx.lng = c.lng;
+    formCtx.fontUbicacio = 'mapa';
+    formCtx.adreca = adrecaDelPunt || null;
+    pintarUbicacio(); calcularSuggeriments();
+    obrirCapa('modalRecord');
+    if (!formCtx.adreca) {
+      nomDeCoordenades(c.lat, c.lng).then(function(nom) {
+        if (nom) { formCtx.adreca = nom; pintarUbicacio(); }
+      });
+    }
+  }
+}
+function triarUbicacioAlMapa() { prepararPicking('record'); }
+function prepararPicking(tipus) {
+  // cal deixar el mapa lliure: tanquem tot el que hi ha obert a sobre
+  if (capes.length) { try { history.go(-capes.length); } catch(e) { while (capes.length) tancarCapaDom(capes.pop()); } }
+  setTimeout(function() {
+    picking = tipus;
+    document.body.classList.add('picking');
+    document.getElementById('inputBuscar').value = '';
+    document.getElementById('resultatsCerca').innerHTML = '';
+    var punt = tipus === 'lloc' ? llocEditant : formCtx;
+    if (punt && typeof punt.lat === 'number') map.setView([punt.lat, punt.lng], Math.max(map.getZoom(), 16));
+    map.invalidateSize();
+    refrescarPeuUbicacio();
+  }, 320);
+}
+
+function obrirTriarLloc() {
+  var cont = document.getElementById('triarLlocLlista');
+  var ids = Object.keys(llocData).filter(function(id) { return recordsDeLloc(id).length; });
+  var teCoords = typeof formCtx.lat === 'number';
+  ids.sort(function(a, b) {
+    if (!teCoords) return (llocData[a].nom || '').localeCompare(llocData[b].nom || '');
+    return distancia(formCtx, centreLloc(a)) - distancia(formCtx, centreLloc(b));
+  });
+  var html = '';
+  if (ids.length > 4) {
+    html += '<div class="form-group"><input type="text" id="filtreLloc" placeholder="Buscar entre els vostres llocs" oninput="filtrarLlocs()"></div>';
+  }
+  html += '<div class="form-group"><label>Crear-ne un de nou</label>' +
+    '<div class="fila-crear">' +
+      '<input type="text" id="inputNouLloc" placeholder="Ex. País Basc" ' +
+        'onkeydown="if(event.key===\'Enter\'){event.preventDefault();crearLlocNou();}">' +
+      '<button class="mini-btn" onclick="crearLlocNou()">Crear</button>' +
+    '</div></div>';
+  if (formCtx.llocId || formCtx.nouLlocNom) {
+    html += '<button class="btn-ghost" style="margin-bottom:16px" onclick="triarLloc(null)">Deixar-lo sense lloc</button>';
+  }
+  if (ids.length) {
+    html += '<label>Llocs que ja teniu</label><div id="llistaLlocsTriar">' + ids.map(function(id) {
+      var recs = recordsDeLloc(id), portada = portadaDeLloc(id, recs);
+      var dist = teCoords ? ' · a ' + fmtDistancia(distancia(formCtx, centreLloc(id, recs))) : '';
+      return '<div class="lloc-fila" style="margin-bottom:8px" onclick="triarLloc(\'' + id + '\')">' +
+        (portada ? '<img class="lloc-fila-img" src="' + recordsData[portada].miniatura + '" alt="">' : '<div class="lloc-fila-nofoto">✦</div>') +
+        '<div class="lloc-fila-cos"><div class="lloc-fila-nom">' + esc(llocData[id].nom) + '</div>' +
+        '<div class="lloc-fila-meta">' + recs.length + ' records' + dist + '</div></div></div>';
+    }).join('') + '</div>';
+  }
+  cont.innerHTML = html;
+  obrirCapa('modalTriarLloc');
+}
+function filtrarLlocs() {
+  var q = (document.getElementById('filtreLloc').value || '').toLowerCase().trim();
+  var llista = document.getElementById('llistaLlocsTriar');
+  if (!llista) return;
+  Array.prototype.forEach.call(llista.children, function(fila) {
+    fila.style.display = fila.textContent.toLowerCase().indexOf(q) === -1 ? 'none' : 'flex';
+  });
+}
+function crearLlocNou() {
+  var camp = document.getElementById('inputNouLloc');
+  var nom = camp ? camp.value.trim() : '';
+  if (!nom) { mostrarToast('Posa-li un nom al lloc'); return; }
+  var jaHiEs = Object.keys(llocData).filter(function(id) {
+    return (llocData[id].nom || '').toLowerCase() === nom.toLowerCase();
+  })[0];
+  if (jaHiEs) { triarLloc(jaHiEs); return; }
+  formCtx.nouLlocNom = nom;
+  formCtx.llocId = null;
+  pintarLlocTriat(); calcularSuggeriments();
+  tancarCapa('modalTriarLloc');
+}
+function triarLloc(id) {
+  formCtx.llocId = id || null;
+  formCtx.nouLlocNom = null;
+  // si el record encara no té ubicació, li donem la del lloc com a punt de partida
+  if (id && typeof formCtx.lat !== 'number') {
+    var c = centreLloc(id);
+    formCtx.lat = c.lat; formCtx.lng = c.lng; formCtx.fontUbicacio = 'lloc';
+    pintarUbicacio();
+  }
+  pintarLlocTriat(); calcularSuggeriments();
+  tancarCapa('modalTriarLloc');
+}
+function pintarLlocTriat() {
+  var v = document.getElementById('valorLloc');
+  var nom = formCtx.nouLlocNom ? formCtx.nouLlocNom + ' (nou)'
+          : (formCtx.llocId && llocData[formCtx.llocId] ? llocData[formCtx.llocId].nom : null);
+  v.textContent = nom || 'Cap';
+  v.className = 'fila-valor' + (nom ? '' : ' buit');
+}
+
+function calcularSuggeriments() {
+  var cont = document.getElementById('suggeriments'), chips = document.getElementById('sugChips');
+  if (typeof formCtx.lat !== 'number') { cont.style.display = 'none'; return; }
+  var aqui = { lat: formCtx.lat, lng: formCtx.lng };
+  var propers = [];
+  Object.keys(llocData).forEach(function(id) {
+    var recs = recordsDeLloc(id);
+    if (!recs.length) return;
+    var d = distancia(aqui, centreLloc(id, recs));
+    if (d <= RADI_SUGGERIMENT) propers.push({ id: id, dist: d, recs: recs });
+  });
+  propers.sort(function(a, b) { return a.dist - b.dist; });
+  propers = propers.slice(0, 4);
+
+  var solts = recordsPropersSolts(aqui, RADI_AGRUPACIO);
+  if (!propers.length && !solts.length) { cont.style.display = 'none'; return; }
+
+  cont.style.display = 'block';
+  cont.querySelector('.sug-titol').textContent = propers.length ? 'Llocs a prop d\'aquí' :
+    ('Aquí ja hi tens ' + solts.length + ' record' + (solts.length > 1 ? 's' : ''));
+  chips.innerHTML = '';
+  propers.forEach(function(p) {
+    var portada = portadaDeLloc(p.id, p.recs);
+    var chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'sug-chip' + (formCtx.llocId === p.id ? ' actiu' : '');
+    chip.innerHTML = (portada ? '<img src="' + recordsData[portada].miniatura + '" alt="">' : '<span class="sug-punt">✦</span>') +
+      '<span>' + esc(llocData[p.id].nom) + '</span><span class="sug-dist">' + fmtDistancia(p.dist) + '</span>';
+    chip.onclick = function() {
+      formCtx.llocId = (formCtx.llocId === p.id) ? null : p.id;
+      formCtx.nouLlocNom = null;
+      pintarLlocTriat();
+      calcularSuggeriments();
+    };
+    chips.appendChild(chip);
+  });
+}
+function recordsPropersSolts(punt, radi, excloure) {
+  var out = [];
+  Object.keys(recordsData).forEach(function(id) {
+    var r = recordsData[id];
+    if (r.llocId || typeof r.lat !== 'number') return;
+    if (excloure && excloure.indexOf(id) !== -1) return;
+    if (distancia(punt, { lat: r.lat, lng: r.lng }) <= radi) out.push(id);
+  });
+  return out;
+}
+
+/* ═══ FORMULARI DE RECORD ═══ */
+function netejarFormulari() {
+  esborranyFotos = [];
+  formCtx = { mode: 'nou', lat: null, lng: null, llocId: null, nouLlocNom: null, fontUbicacio: null, dataAuto: '' };
+  document.getElementById('inputTitol').value = '';
+  document.getElementById('inputTitol').style.display = 'none';
+  document.getElementById('btnAfegirTitol').style.display = 'block';
+  document.getElementById('inputText').value = '';
+  document.getElementById('inputData').value = '';
+  pintarData();
+  document.getElementById('inputFotos').value = '';
+  document.getElementById('textPujada').textContent = 'Tria una foto o fes-ne una';
+  document.getElementById('modalRecordTitol').textContent = 'Nou record';
+  document.getElementById('btnDesarRecord').textContent = 'Desar record';
+  triarUsuariRecord(usuariActual);
+  pintarUbicacio();
+  pintarLlocTriat();
+  document.getElementById('suggeriments').style.display = 'none';
+}
+function nouRecord() {
+  netejarFormulari();
+  obrirCapa('modalRecord');
+}
+function afegirRecordAqui() {
+  if (!visorCtx) return;
+  var lloc = visorCtx.llocId, ref = null;
+  netejarFormulari();
+  if (visorCtx.punt) {
+    formCtx.llocId = (lloc && llocData[lloc]) ? lloc : null;
+    formCtx.lat = visorCtx.punt.lat; formCtx.lng = visorCtx.punt.lng;
+    formCtx.fontUbicacio = formCtx.llocId ? 'lloc' : 'mapa';
+  } else if (lloc && llocData[lloc]) {
+    var c = centreLloc(lloc);
+    formCtx.llocId = lloc; formCtx.lat = c.lat; formCtx.lng = c.lng; formCtx.fontUbicacio = 'lloc';
+  } else {
+    ref = recordsData[visorCtx.ids[visorCtx.idx]];
+    if (ref && typeof ref.lat === 'number') {
+      formCtx.lat = ref.lat; formCtx.lng = ref.lng; formCtx.fontUbicacio = 'mapa';
+      formCtx.propostaAgrupar = visorCtx.ids[visorCtx.idx];
+    }
+  }
+  pintarUbicacio(); calcularSuggeriments();
+  obrirCapa('modalRecord');
+}
+function triarUsuariRecord(nom) {
+  nom = (nom === 'elia') ? 'elia' : 'jana';
+  var v = document.getElementById('valorUsuari');
+  v.dataset.usuari = nom;
+  v.textContent = nomUsuari(nom);
+}
+function editarRecord(id) {
+  var r = recordsData[id];
+  if (!r) return;
+  netejarFormulari();
+  formCtx = { mode: 'editar', id: id, lat: r.lat, lng: r.lng, llocId: r.llocId || null, nouLlocNom: null, fontUbicacio: 'mapa', dataAuto: '', treureFoto: false };
+  document.getElementById('modalRecordTitol').textContent = 'Editar record';
+  document.getElementById('btnDesarRecord').textContent = 'Desar canvis';
+  if (r.titol) { document.getElementById('inputTitol').value = r.titol; mostrarCampTitol(); document.getElementById('inputTitol').blur(); }
+  document.getElementById('inputText').value = r.text || '';
+  document.getElementById('inputData').value = r.data || '';
+  formCtx.adreca = r.adreca || null;
+  pintarData();
+  pintarFoto();
+  triarUsuariRecord(r.usuari || usuariActual);
+  pintarUbicacio(); pintarLlocTriat(); calcularSuggeriments();
+  obrirCapa('modalRecord');
+}
+
+function desarRecord() {
+  var btn = document.getElementById('btnDesarRecord');
+  var titol = document.getElementById('inputTitol').value.trim();
+  var text = document.getElementById('inputText').value.trim();
+  var data = document.getElementById('inputData').value || null;
+  var usuari = document.getElementById('valorUsuari').dataset.usuari || usuariActual;
+  var dataManual = data && data !== formCtx.dataAuto;
+
+  if (typeof formCtx.lat !== 'number') { mostrarToast('Falta la ubicació del record'); return; }
+  if (formCtx.mode === 'nou' && !esborranyFotos.length && !text && !titol) {
+    mostrarToast('Afegeix una foto, un títol o una descripció'); return;
+  }
+  btn.disabled = true; btn.textContent = 'Desant...';
+
+  if (formCtx.mode === 'editar') {
+    var nova = esborranyFotos[0];
+    var anterior = recordsData[formCtx.id] || {};
+    crearLlocSiCal().then(function(llocId) {
+      var canvis = { titol: titol || null, text: text || null, data: data, usuari: usuari,
+                     lat: formCtx.lat, lng: formCtx.lng, adreca: formCtx.adreca || null, llocId: llocId || null };
+      if (nova) { canvis.miniatura = nova.miniatura; canvis.teFoto = true; }
+      else if (formCtx.treureFoto) { canvis.miniatura = null; canvis.teFoto = false; }
+      return db.collection('records').doc(formCtx.id).update(canvis)
+        .then(function() {
+          if (nova) return db.collection('fotos').doc(formCtx.id).set({ foto: nova.foto });
+          if (formCtx.treureFoto) return db.collection('fotos').doc(formCtx.id).delete().catch(function(){});
+          return null;
+        })
+        .then(function() { if (formCtx.treureFoto) delete fotoCache[formCtx.id]; })
+        .then(function() {
+          if (nova) delete fotoCache[formCtx.id];
+          tancarCapa('modalRecord');
+          mostrarToast('Record actualitzat');
+          if (anterior.llocId && anterior.llocId !== (llocId || null)) revisarLloc(anterior.llocId);
+        });
+    })
+      .catch(function(e) { console.error(e); mostrarToast('No s\'ha pogut desar'); })
+      .finally(function() { btn.disabled = false; btn.textContent = 'Desar canvis'; });
+    return;
+  }
+
+  var foto = esborranyFotos[0] || null;
+  var ref = db.collection('records').doc();
+  crearLlocSiCal().then(function(llocId) {
+    var dades = {
+      titol: titol || null, text: text || null,
+      data: dataManual ? data : ((foto && foto.data) || data || null),
+      usuari: usuari,
+      lat: formCtx.lat, lng: formCtx.lng, adreca: formCtx.adreca || null,
+      llocId: llocId || null,
+      miniatura: foto ? foto.miniatura : null,
+      teFoto: !!foto,
+      creatEl: firebase.firestore.FieldValue.serverTimestamp()
+    };
+    return ref.set(dades).then(function() {
+      return foto ? db.collection('fotos').doc(ref.id).set({ foto: foto.foto }) : null;
+    }).then(function() {
+      tancarCapa('modalRecord');
+      mostrarToast('Record desat');
+      setTimeout(function() {
+        proposarAgrupacio([ref.id], { lat: formCtx.lat, lng: formCtx.lng }, llocId, titol);
+      }, 500);
+    });
+  }).catch(function(e) {
+    console.error(e); mostrarToast('No s\'ha pogut desar');
+  }).finally(function() {
+    btn.disabled = false; btn.textContent = 'Desar record';
+  });
+}
+
+/* Els llocs creats a mà des del formulari es creen en desar el record. */
+function crearLlocSiCal() {
+  if (!formCtx.nouLlocNom) return Promise.resolve(formCtx.llocId || null);
+  var ref = db.collection('llocs').doc();
+  return ref.set({
+    nom: formCtx.nouLlocNom, desc: null,
+    lat: formCtx.lat, lng: formCtx.lng, centreManual: false,
+    portadaRecordId: null, portadaAleatoria: false, manual: true, v: 2,
+    creatEl: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function() { return ref.id; });
+}
+
+/* ═══ AGRUPAR EN UN LLOC ═══ */
+var agruparCtx = null;
+function proposarAgrupacio(nousIds, punt, llocId, titol) {
+  if (llocId || !nousIds.length || typeof punt.lat !== 'number') return;
+  var veins = recordsPropersSolts(punt, RADI_AGRUPACIO, nousIds);
+  var tots = nousIds.concat(veins);
+  if (tots.length < 2) return;
+  agruparCtx = { ids: tots, punt: punt };
+  document.getElementById('agruparText').textContent =
+    'Aquí hi ha ' + tots.length + ' records al mateix punt. Si vols, els ajuntem sota un nom i al mapa es veuran com una pila de fotos.';
+  document.getElementById('inputAgruparNom').value = titol || '';
+  obrirCapa('modalAgrupar');
+}
+function confirmarAgrupar() {
+  var nom = document.getElementById('inputAgruparNom').value.trim();
+  if (!nom) { mostrarToast('Posa-li un nom al lloc'); return; }
+  var ids = (agruparCtx && agruparCtx.ids) || [];
+  if (ids.length < 2) { tancarCapa('modalAgrupar'); return; }
+  var la = 0, ln = 0, n = 0;
+  ids.forEach(function(id) { var r = recordsData[id]; if (r && typeof r.lat === 'number') { la += r.lat; ln += r.lng; n++; } });
+  if (!n && agruparCtx.punt) { la = agruparCtx.punt.lat; ln = agruparCtx.punt.lng; n = 1; }
+  var ref = db.collection('llocs').doc();
+  ref.set({
+    nom: nom, desc: null, lat: n ? la/n : null, lng: n ? ln/n : null,
+    centreManual: false, portadaRecordId: null, portadaAleatoria: false, v: 2,
+    creatEl: firebase.firestore.FieldValue.serverTimestamp()
+  }).then(function() {
+    var batch = db.batch();
+    ids.forEach(function(id) { batch.update(db.collection('records').doc(id), { llocId: ref.id }); });
+    return batch.commit();
+  }).then(function() {
+    tancarCapa('modalAgrupar');
+    mostrarToast('Lloc creat: ' + nom);
+  }).catch(function(e) { console.error(e); mostrarToast('No s\'ha pogut crear el lloc'); });
+}
+
+/* ═══ MOURE UN RECORD ═══ */
+function obrirMoure(recordId) {
+  formCtx.moure = recordId;
+  var r = recordsData[recordId] || {};
+  var cont = document.getElementById('moureLlista');
+  var html = '';
+  var ids = Object.keys(llocData).filter(function(id) { return id !== r.llocId && recordsDeLloc(id).length; });
+  ids.sort(function(a, b) {
+    if (typeof r.lat !== 'number') return (llocData[a].nom||'').localeCompare(llocData[b].nom||'');
+    return distancia(r, centreLloc(a)) - distancia(r, centreLloc(b));
+  });
+  if (!ids.length && !r.llocId) html += '<p style="font-size:13px;font-weight:300;color:var(--text-muted);line-height:1.6;">Encara no hi ha cap lloc. Els llocs es creen quan ajuntes dos records del mateix punt.</p>';
+  ids.forEach(function(id) {
+    var recs = recordsDeLloc(id), portada = portadaDeLloc(id, recs);
+    var dist = typeof r.lat === 'number' ? fmtDistancia(distancia(r, centreLloc(id, recs))) : '';
+    html += '<div class="lloc-fila" style="margin-bottom:8px" onclick="moureA(\'' + id + '\')">' +
+      (portada ? '<img class="lloc-fila-img" src="' + recordsData[portada].miniatura + '" alt="">' : '<div class="lloc-fila-nofoto">✦</div>') +
+      '<div class="lloc-fila-cos"><div class="lloc-fila-nom">' + esc(llocData[id].nom) + '</div>' +
+      '<div class="lloc-fila-meta">' + recs.length + ' records' + (dist ? ' · a ' + dist : '') + '</div></div></div>';
+  });
+  cont.innerHTML = html;
+  obrirCapa('modalMoure');
+}
+function moureA(llocId) {
+  var id = formCtx.moure;
+  var anterior = recordsData[id] ? recordsData[id].llocId : null;
+  var canvis = { llocId: llocId };
+  if (llocId) { var c = centreLloc(llocId); if (typeof recordsData[id].lat !== 'number') { canvis.lat = c.lat; canvis.lng = c.lng; } }
+  db.collection('records').doc(id).update(canvis).then(function() {
+    tancarCapa('modalMoure');
+    mostrarToast(llocId ? 'Mogut a ' + llocData[llocId].nom : 'Ara és un record sol');
+    if (anterior) revisarLloc(anterior);
+  });
+}
+
+/* Un lloc amb menys de dos records es desfà sol. */
+function revisarLloc(llocId) {
+  setTimeout(function() {
+    if (!llocData[llocId]) return;
+    var recs = recordsDeLloc(llocId);
+    if (recs.length >= 2) return;
+    if (llocData[llocId].manual) {          // creat a mà: pot tenir un sol record
+      if (!recs.length) db.collection('llocs').doc(llocId).delete();
+      return;
+    }
+    var acabar = function() {
+      db.collection('llocs').doc(llocId).delete();
+      mostrarToast('El lloc s\'ha desfet: hi quedava un sol record');
+    };
+    if (recs.length === 1) db.collection('records').doc(recs[0]).update({ llocId: null }).then(acabar);
+    else db.collection('llocs').doc(llocId).delete();
+  }, 600);
+}
+
+/* ═══ FORMULARI DE LLOC ═══ */
+var llocEditant = null;
+function editarLlocActual() {
+  if (!visorCtx || !visorCtx.llocId) return;
+  editarLloc(visorCtx.llocId);
+}
+function editarLloc(id) {
+  var d = llocData[id]; if (!d) return;
+  var c = centreLloc(id);
+  llocEditant = { id: id, lat: c.lat, lng: c.lng, centreManual: !!d.centreManual, portadaAleatoria: !!d.portadaAleatoria };
+  document.getElementById('editLlocId').value = id;
+  document.getElementById('inputLlocNom').value = d.nom || '';
+  document.getElementById('inputLlocDesc').value = d.desc || '';
+  pintarPortadaBtn();
+  pintarUbicacioLloc();
+  obrirCapa('modalLloc');
+}
+function pintarPortadaBtn() {
+  var b = document.getElementById('btnPortadaAleatoria');
+  b.textContent = llocEditant.portadaAleatoria ? '✓ Portada aleatòria activada' : 'Portada aleatòria';
+  b.style.borderColor = llocEditant.portadaAleatoria ? 'var(--accent)' : 'var(--border)';
+  b.style.color = llocEditant.portadaAleatoria ? 'var(--accent)' : 'var(--text-muted)';
+}
+function alternarPortadaAleatoria() {
+  llocEditant.portadaAleatoria = !llocEditant.portadaAleatoria;
+  pintarPortadaBtn();
+}
+function pintarUbicacioLloc() {
+  var e = document.getElementById('llocUbiEstat');
+  e.textContent = llocEditant.lat.toFixed(5) + ', ' + llocEditant.lng.toFixed(5) +
+    (llocEditant.centreManual ? '  ·  posada a mà' : '  ·  al mig dels records');
+}
+function moureLlocAlMapa() { prepararPicking('lloc'); }
+function centrarAutomatic() {
+  llocEditant.centreManual = false;
+  var c = centreLloc(llocEditant.id);
+  llocEditant.lat = c.lat; llocEditant.lng = c.lng;
+  pintarUbicacioLloc();
+}
+function desarLloc() {
+  var nom = document.getElementById('inputLlocNom').value.trim();
+  if (!nom) { mostrarToast('El lloc necessita un nom'); return; }
+  var canvis = {
+    nom: nom,
+    desc: document.getElementById('inputLlocDesc').value.trim() || null,
+    lat: llocEditant.lat, lng: llocEditant.lng,
+    centreManual: llocEditant.centreManual,
+    portadaAleatoria: llocEditant.portadaAleatoria
+  };
+  db.collection('llocs').doc(llocEditant.id).update(canvis).then(function() {
+    tancarCapa('modalLloc');
+    mostrarToast('Lloc desat');
+  }).catch(function(e) { console.error(e); mostrarToast('No s\'ha pogut desar'); });
+}
+function eliminarLloc() {
+  var id = llocEditant.id;
+  var recs = recordsDeLloc(id);
+  confirmar('Què vols fer amb «' + (llocData[id].nom || '') + '»? Té ' + recs.length + ' records.', [
+    { text: 'Desfer el grup i guardar els records', tipus: 'principal', valor: 'desfer' },
+    { text: 'Eliminar el lloc i els seus records', tipus: 'perill', valor: 'tot' },
+    { text: 'Cancel·lar', tipus: 'neutre', valor: null }
+  ]).then(function(què) {
+    if (!què) return;
+    if (què === 'desfer') {
+      var batch = db.batch();
+      recs.forEach(function(r) { batch.update(db.collection('records').doc(r), { llocId: null }); });
+      batch.delete(db.collection('llocs').doc(id));
+      batch.commit().then(function() {
+        tancarCapa('modalLloc');
+        mostrarToast('Grup desfet · els records segueixen al mapa');
+      });
+    } else {
+      var b2 = db.batch();
+      recs.forEach(function(r) { b2.delete(db.collection('records').doc(r)); b2.delete(db.collection('fotos').doc(r)); });
+      b2.delete(db.collection('llocs').doc(id));
+      b2.commit().then(function() {
+        tancarCapa('modalLloc');
+        if (document.getElementById('visor').classList.contains('active')) tancarCapa('visor');
+        mostrarToast('Lloc eliminat');
+      });
+    }
+  });
+}
+
+/* ═══ VISOR: LA PILA DE FOTOS ═══ */
+function obrirVisorLloc(llocId, recordId) {
+  var ids = recordsDeLloc(llocId);
+  if (!ids.length) return;
+  visorCtx = { llocId: llocId, ids: ids, idx: recordId ? Math.max(0, ids.indexOf(recordId)) : 0 };
+  muntarVisor();
+  obrirCapa('visor', function() { visorCtx = null; });
+}
+function obrirVisorPunt(g, recordId) {
+  if (!g || !g.ids.length) return;
+  visorCtx = { llocId: g.llocId || null, ids: g.ids.slice(), punt: { lat: g.lat, lng: g.lng },
+               idx: recordId ? Math.max(0, g.ids.indexOf(recordId)) : 0 };
+  muntarVisor();
+  obrirCapa('visor', function() { visorCtx = null; });
+}
+function obrirVisorRecord(id) {
+  if (!recordsData[id]) return;
+  visorCtx = { llocId: null, ids: [id], idx: 0 };
+  muntarVisor();
+  obrirCapa('visor', function() { visorCtx = null; });
+}
+function obrirVisorLlista(ids, idx) {
+  visorCtx = { llocId: null, llista: true, ids: ids, idx: idx || 0 };
+  muntarVisor();
+  obrirCapa('visor', function() { visorCtx = null; });
+}
+function refrescarVisor() {
+  if (!visorCtx) return;
+  var actual = visorCtx.ids[visorCtx.idx];
+  if (visorCtx.punt) {
+    // si el record que mires ha canviat de grup, el visor el segueix
+    if (recordsData[actual]) visorCtx.llocId = recordsData[actual].llocId || null;
+    if (visorCtx.llocId && !llocData[visorCtx.llocId]) visorCtx.llocId = null;
+    visorCtx.ids = idsDelPunt(visorCtx.punt, visorCtx.llocId);
+  } else if (visorCtx.llocId) {
+    if (!llocData[visorCtx.llocId]) { tancarCapa('visor'); return; }
+    visorCtx.ids = recordsDeLloc(visorCtx.llocId);
+  } else {
+    visorCtx.ids = visorCtx.ids.filter(function(id) { return recordsData[id]; });
+  }
+  if (!visorCtx.ids.length) { tancarCapa('visor'); return; }
+  var nou = visorCtx.ids.indexOf(actual);
+  visorCtx.idx = nou >= 0 ? nou : Math.min(visorCtx.idx, visorCtx.ids.length - 1);
+  var cartes = document.getElementById('visorPila').children.length;
+  if (cartes === visorCtx.ids.length) { pintarCapcaleraVisor(); renderPila(); }
+  else muntarVisor();
+}
+function pintarCapcaleraVisor() {
+  var ctx = visorCtx, lloc = ctx.llocId ? llocData[ctx.llocId] : null;
+  var r = recordsData[ctx.ids[ctx.idx]] || {};
+  document.getElementById('visorTitol').textContent = lloc ? (lloc.nom || 'Lloc') : (r.titol || 'Record');
+  document.getElementById('visorSub').textContent = subtitolVisor(ctx, lloc);
+  document.getElementById('visorDesc').textContent = (lloc && lloc.desc) ? lloc.desc : '';
+  document.getElementById('btnEditarLloc').style.display = lloc ? 'block' : 'none';
+  document.getElementById('btnVeureTot').style.display = lloc ? 'flex' : 'none';
+  document.getElementById('visorMig').classList.toggle('multiple', ctx.ids.length > 1);
+}
+function subtitolVisor(ctx, lloc) {
+  var aqui = ctx.ids.length;
+  if (!lloc) return aqui > 1 ? aqui + ' records' : '';
+  var total = recordsDeLloc(ctx.llocId).length;
+  if (ctx.punt && total > aqui) return aqui + ' de ' + total + ' records';
+  return total + (total === 1 ? ' record' : ' records');
+}
+function muntarVisor() {
+  var ctx = visorCtx, lloc = ctx.llocId ? llocData[ctx.llocId] : null;
+  var r = recordsData[ctx.ids[ctx.idx]] || {};
+  document.getElementById('visorTitol').textContent = lloc ? (lloc.nom || 'Lloc') : (r.titol || 'Record');
+  document.getElementById('visorSub').textContent = subtitolVisor(ctx, lloc);
+  document.getElementById('visorDesc').textContent = (lloc && lloc.desc) ? lloc.desc : '';
+  document.getElementById('btnEditarLloc').style.display = lloc ? 'block' : 'none';
+  document.getElementById('btnVeureTot').style.display = lloc ? 'flex' : 'none';
+  document.getElementById('visorMig').classList.toggle('multiple', ctx.ids.length > 1);
+
+  var pila = document.getElementById('visorPila');
+  pila.innerHTML = '';
+  ctx.ids.forEach(function(id, i) {
+    var rec = recordsData[id] || {};
+    var card = document.createElement('div');
+    card.className = 'pila-card';
+    card.dataset.i = i;
+    card.innerHTML = rec.miniatura
+      ? '<img src="' + rec.miniatura + '" alt="" draggable="false" data-id="' + id + '">'
+      : '<div class="sense-foto"><span>✦</span><small>sense foto</small></div>';
+    if (rec.teFoto) card.onclick = function() { if (!pilaArrossegada) obrirLightbox(id); };
+    pila.appendChild(card);
+    var im = card.querySelector('img');
+    if (im && !(im.complete && im.naturalWidth)) im.onload = function() { renderPila(); };
+  });
+  renderPila();
+  pintarInfoVisor();
+}
+function passarPila(dir) {
+  if (!visorCtx) return;
+  var nou = visorCtx.idx + dir;
+  if (nou < 0 || nou >= visorCtx.ids.length) return;
+  visorCtx.idx = nou;
+  renderPila();
+}
+function proporcioCarta(card) {
+  var im = card.querySelector('img');
+  if (im && im.naturalWidth && im.naturalHeight) return im.naturalWidth / im.naturalHeight;
+  return 1.35;
+}
+function altContingut(el) {
+  var alt = 0, cs = getComputedStyle(el);
+  Array.prototype.forEach.call(el.children, function(c) {
+    var e = getComputedStyle(c);
+    alt += c.offsetHeight + parseFloat(e.marginTop || 0) + parseFloat(e.marginBottom || 0);
+  });
+  return alt + parseFloat(cs.paddingTop || 0) + parseFloat(cs.paddingBottom || 0);
+}
+/* La zona de la foto pren l'alçada de la foto de davant; el text es queda la resta. */
+function ajustarVisor() {
+  var ctx = visorCtx; if (!ctx) return;
+  var caixa = document.querySelector('.visor-caixa');
+  var mig = document.getElementById('visorMig');
+  var pila = document.getElementById('visorPila');
+  var info = document.getElementById('visorInfo');
+  var dalt = document.querySelector('.visor-top');
+  var punts = document.getElementById('visorDots');
+  var cartes = pila.querySelectorAll('.pila-card');
+  if (!caixa || !cartes.length) return;
+  var MARGES = 32;                      // marge de la pila: 6 a dalt, 26 a baix
+  var ample = mig.clientWidth - 36;     // 18 a cada costat
+  if (ample <= 0) return;
+  var total = caixa.clientHeight;
+  if (!total) return;
+  var textNecessari = Math.max(96, Math.min(altContingut(info), Math.round(total * 0.45)));
+  var espai = total - dalt.offsetHeight - punts.offsetHeight - textNecessari - MARGES;
+  var maxAlt = Math.max(150, espai);
+  var davant = pila.querySelector('.pila-card[data-i="' + ctx.idx + '"]') || cartes[0];
+  var hDavant = Math.min(maxAlt, ample / proporcioCarta(davant));
+  mig.style.height = Math.round(hDavant + MARGES) + 'px';
+  Array.prototype.forEach.call(cartes, function(card) {
+    var prop = proporcioCarta(card);
+    var h = hDavant, w = h * prop;
+    if (w > ample) { w = ample; h = w / prop; }
+    card.style.width = Math.round(w) + 'px';
+    card.style.height = Math.round(h) + 'px';
+  });
+}
+window.addEventListener('resize', function() {
+  if (document.getElementById('visor').classList.contains('active')) renderPila();
+});
+function renderPila() {
+  var ctx = visorCtx; if (!ctx) return;
+  var pila = document.getElementById('visorPila');
+  pintarInfoVisor();
+  ajustarVisor();
+  document.querySelector('.pila-fletxa.esq').disabled = ctx.idx === 0;
+  document.querySelector('.pila-fletxa.dre').disabled = ctx.idx >= ctx.ids.length - 1;
+  var cartaDavant = pila.querySelector('.pila-card[data-i="' + ctx.idx + '"]');
+  var hDavant = cartaDavant ? cartaDavant.offsetHeight : 0;
+  Array.prototype.forEach.call(pila.querySelectorAll('.pila-card'), function(card) {
+    var off = parseInt(card.dataset.i, 10) - ctx.idx;
+    card.classList.remove('arrossegant');
+    var t, o = 1, z = 100 - Math.abs(off), pe = 'none';
+    var davall = function(escala, marge, gir) {
+      var ty = Math.max(0, (hDavant - card.offsetHeight * escala) / 2) + marge;
+      return 'translateY(' + Math.round(ty) + 'px) scale(' + escala + ') rotate(' + gir + 'deg)';
+    };
+    if (off < 0) { t = 'translateX(-135%) rotate(-9deg)'; o = 0; }
+    else if (off === 0) { t = 'translateX(0) translateY(0) scale(1) rotate(0deg)'; pe = 'auto'; }
+    else if (off === 1) { t = davall(0.945, 10, 1.6); }
+    else if (off === 2) { t = davall(0.895, 19, -1.4); }
+    else { t = davall(0.87, 24, 0); o = 0; }
+    card.style.transform = t;
+    card.style.opacity = o;
+    card.style.zIndex = z;
+    card.style.pointerEvents = pe;
+  });
+  precarregarFotos();
+  pintarPunts();
+  pintarCapcaleraVisor();
+  pintarInfoVisor();
+}
+function pintarPunts() {
+  var ctx = visorCtx, cont = document.getElementById('visorDots');
+  if (!ctx || ctx.ids.length < 2) { cont.innerHTML = ''; return; }
+  var html = '';
+  if (ctx.ids.length <= 12) {
+    ctx.ids.forEach(function(_, i) { html += '<div class="visor-dot' + (i === ctx.idx ? ' actiu' : '') + '"></div>'; });
+  }
+  html += '<span class="visor-comptador">' + (ctx.idx+1) + ' / ' + ctx.ids.length + '</span>';
+  cont.innerHTML = html;
+}
+function pintarInfoVisor() {
+  var ctx = visorCtx; if (!ctx) return;
+  var id = ctx.ids[ctx.idx], r = recordsData[id] || {};
+  var lloc = ctx.llocId ? llocData[ctx.llocId] : (r.llocId ? llocData[r.llocId] : null);
+  var meta = [];
+  if (r.data) meta.push('<span>' + fmtDataCurta(r.data) + '</span>');
+  if (r.usuari) meta.push('<span class="usuari">' + nomUsuari(r.usuari) + '</span>');
+  if (!ctx.llocId && lloc) meta.push('<span>' + esc(lloc.nom) + '</span>');
+  var esPortada = lloc && ctx.llocId && lloc.portadaRecordId === id && !lloc.portadaAleatoria;
+  var html = '';
+  if (meta.length) html += '<div class="visor-meta">' + meta.join('') + '</div>';
+  if (r.adreca) html += '<div class="visor-adreca">' + esc(r.adreca) + '</div>';
+  if (r.titol && ctx.llocId) html += '<div class="visor-record-titol">' + esc(r.titol) + '</div>';
+  if (r.text) html += '<div class="visor-text">' + esc(r.text) + '</div>';
+  html += '<div class="visor-accions">' +
+    '<button onclick="editarRecord(\'' + id + '\')" title="Editar aquest record">Editar</button>' +
+    (r.llocId ? '<button onclick="treureDelLloc(\'' + id + '\')" title="Deixar-lo sol al mapa">Treure d\'aquí</button>' : '') +
+    '<button onclick="obrirMoure(\'' + id + '\')" title="Portar-lo a un altre lloc">Moure a…</button>' +
+    (ctx.llocId && r.teFoto && !esPortada ? '<button onclick="ferPortada(\'' + id + '\')">Fer portada</button>' : '') +
+    (esPortada ? '<button style="color:var(--accent)">✓ portada</button>' : '') +
+    '<button class="esborrar" onclick="eliminarRecord(\'' + id + '\')" title="Eliminar aquest record" data-icona="paperera"></button>' +
+    '</div>';
+  document.getElementById('visorInfo').innerHTML = html;
+  pintarIcones(document.getElementById('visorInfo'));
+}
+function treureDelLloc(id) {
+  var llocId = recordsData[id] ? recordsData[id].llocId : null;
+  if (!llocId) return;
+  db.collection('records').doc(id).update({ llocId: null }).then(function() {
+    mostrarToast('Ara és un record sol');
+    revisarLloc(llocId);
+  });
+}
+function ferPortada(id) {
+  if (!visorCtx || !visorCtx.llocId) return;
+  db.collection('llocs').doc(visorCtx.llocId).update({ portadaRecordId: id, portadaAleatoria: false })
+    .then(function() { mostrarToast('Portada canviada'); });
+}
+function eliminarRecord(id) {
+  confirmar('Eliminar aquest record? No es podrà recuperar.', [
+    { text: 'Eliminar', tipus: 'perill', valor: true },
+    { text: 'Cancel·lar', tipus: 'neutre', valor: false }
+  ]).then(function(si) {
+    if (!si) return;
+    var llocId = recordsData[id] ? recordsData[id].llocId : null;
+    db.collection('records').doc(id).delete()
+      .then(function() { return db.collection('fotos').doc(id).delete().catch(function(){}); })
+      .then(function() {
+        delete fotoCache[id];
+        mostrarToast('Record eliminat');
+        if (llocId) revisarLloc(llocId);
+      });
+  });
+}
+
+/* fotos grosses: es baixen només les que estàs a punt de veure */
+function carregarFoto(id) {
+  if (fotoCache[id]) return Promise.resolve(fotoCache[id]);
+  return db.collection('fotos').doc(id).get().then(function(doc) {
+    var f = doc.exists ? doc.data().foto : null;
+    if (f) fotoCache[id] = f;
+    return f;
+  }).catch(function() { return null; });
+}
+function precarregarFotos() {
+  var ctx = visorCtx; if (!ctx) return;
+  [0, 1, -1, 2].forEach(function(off) {
+    var i = ctx.idx + off;
+    if (i < 0 || i >= ctx.ids.length) return;
+    var id = ctx.ids[i];
+    if (!recordsData[id] || !recordsData[id].teFoto) return;
+    carregarFoto(id).then(function(f) {
+      if (!f) return;
+      var img = document.querySelector('#visorPila img[data-id="' + id + '"]');
+      if (img && img.src !== f) {
+        img.onload = function() { renderPila(); };
+        img.src = f;
+      }
+    });
+  });
+}
+
+/* ── lliscar la pila ── */
+var pilaArrossegada = false;
+(function() {
+  var pila = document.getElementById('visorPila');
+  var actiu = false, x0 = 0, y0 = 0, dx = 0, horitzontal = null, card = null;
+  function moure(e) {
+    if (!actiu) return;
+    dx = e.clientX - x0;
+    var dy = e.clientY - y0;
+    if (horitzontal === null) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      horitzontal = Math.abs(dx) > Math.abs(dy);
+      if (horitzontal) card.classList.add('arrossegant');
+      else { finalitzar(); return; }
+    }
+    pilaArrossegada = true;
+    if ((dx > 0 && visorCtx.idx === 0) || (dx < 0 && visorCtx.idx === visorCtx.ids.length - 1)) dx = dx * 0.25;
+    card.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 28) + 'deg)';
+  }
+  function finalitzar() {
+    if (!actiu) return;
+    actiu = false;
+    window.removeEventListener('pointermove', moure);
+    window.removeEventListener('pointerup', finalitzar);
+    window.removeEventListener('pointercancel', finalitzar);
+    if (!horitzontal || !card) { pilaArrossegada = false; renderPila(); return; }
+    if (dx < -55 && visorCtx.idx < visorCtx.ids.length - 1) visorCtx.idx++;
+    else if (dx > 55 && visorCtx.idx > 0) visorCtx.idx--;
+    renderPila();
+    setTimeout(function() { pilaArrossegada = false; }, 60);
+  }
+  pila.addEventListener('pointerdown', function(e) {
+    if (!visorCtx || visorCtx.ids.length < 2) return;
+    card = pila.querySelector('.pila-card[data-i="' + visorCtx.idx + '"]');
+    if (!card) return;
+    actiu = true; pilaArrossegada = false; horitzontal = null;
+    x0 = e.clientX; y0 = e.clientY; dx = 0;
+    window.addEventListener('pointermove', moure);
+    window.addEventListener('pointerup', finalitzar);
+    window.addEventListener('pointercancel', finalitzar);
+  });
+})();
+document.addEventListener('dragstart', function(e) { e.preventDefault(); });
+document.getElementById('visor').addEventListener('click', function(e) {
+  if (e.target === this) tancarCapa('visor');
+});
+document.addEventListener('keydown', function(e) {
+  if (!visorCtx || !document.getElementById('visor').classList.contains('active')) return;
+  if (document.getElementById('lightbox').classList.contains('active')) return;
+  if (e.key === 'ArrowRight' && visorCtx.idx < visorCtx.ids.length - 1) { visorCtx.idx++; renderPila(); }
+  if (e.key === 'ArrowLeft' && visorCtx.idx > 0) { visorCtx.idx--; renderPila(); }
+});
+
+/* ═══ LIGHTBOX AMB ZOOM ═══ */
+var lb = { escala: 1, x: 0, y: 0 };
+function obrirLightbox(id) {
+  var img = document.getElementById('lightboxImg');
+  var rec = recordsData[id] || {};
+  img.src = fotoCache[id] || rec.miniatura || '';
+  lb = { escala: 1, x: 0, y: 0 };
+  aplicarZoom();
+  obrirCapa('lightbox');
+  carregarFoto(id).then(function(f) { if (f) img.src = f; });
+}
+function aplicarZoom() {
+  var img = document.getElementById('lightboxImg');
+  img.style.transform = 'translate(' + lb.x + 'px,' + lb.y + 'px) scale(' + lb.escala + ')';
+}
+(function() {
+  var el = document.getElementById('lightbox');
+  var punters = {}, dist0 = 0, escala0 = 1, x0 = 0, y0 = 0, ix = 0, iy = 0, ultimToc = 0;
+  el.addEventListener('pointerdown', function(e) {
+    punters[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(punters);
+    if (ids.length === 1) { x0 = e.clientX; y0 = e.clientY; ix = lb.x; iy = lb.y; }
+    if (ids.length === 2) {
+      var a = punters[ids[0]], b = punters[ids[1]];
+      dist0 = Math.hypot(a.x-b.x, a.y-b.y); escala0 = lb.escala;
+    }
+  });
+  el.addEventListener('pointermove', function(e) {
+    if (!punters[e.pointerId]) return;
+    punters[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var ids = Object.keys(punters);
+    if (ids.length === 2) {
+      var a = punters[ids[0]], b = punters[ids[1]];
+      var d = Math.hypot(a.x-b.x, a.y-b.y);
+      lb.escala = Math.min(5, Math.max(1, escala0 * (d / (dist0 || d))));
+      if (lb.escala === 1) { lb.x = 0; lb.y = 0; }
+      aplicarZoom();
+    } else if (ids.length === 1 && lb.escala > 1) {
+      lb.x = ix + (e.clientX - x0); lb.y = iy + (e.clientY - y0);
+      aplicarZoom();
+    }
+  });
+  function amunt(e) {
+    delete punters[e.pointerId];
+    if (Object.keys(punters).length === 0) {
+      var ara = Date.now();
+      if (ara - ultimToc < 300) {
+        lb.escala = lb.escala > 1 ? 1 : 2.5;
+        lb.x = 0; lb.y = 0; aplicarZoom();
+        ultimToc = 0;
+      } else ultimToc = ara;
+    }
+  }
+  el.addEventListener('pointerup', amunt);
+  el.addEventListener('pointercancel', amunt);
+  el.addEventListener('click', function(e) {
+    if (e.target === el && lb.escala === 1) tancarCapa('lightbox');
+  });
+  el.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    lb.escala = Math.min(5, Math.max(1, lb.escala - e.deltaY * 0.002));
+    if (lb.escala === 1) { lb.x = 0; lb.y = 0; }
+    aplicarZoom();
+  }, { passive: false });
+})();
+
+/* ═══ PANTALLA: TOTS ELS RECORDS ═══ */
+var filtreUsuaris = {};
+var graellaLlocId = null, graellaSols = false;
+function veureTotDelLloc() {
+  if (!visorCtx || !visorCtx.llocId) return;
+  var id = visorCtx.llocId;
+  tancarCapa('visor');
+  setTimeout(function() { obrirGraella(id); }, 300);
+}
+function obrirGraellaSols() { obrirGraella(null, true); }
+function obrirGraella(llocId, sols) {
+  filtreUsuaris = {};
+  document.getElementById('filtreJana').classList.remove('actiu');
+  document.getElementById('filtreElia').classList.remove('actiu');
+  document.getElementById('ordreCamp').value = 'data';
+  document.getElementById('ordreDir').value = 'desc';
+  graellaLlocId = (llocId && llocData[llocId]) ? llocId : null;
+  graellaSols = !!sols;
+  document.getElementById('graellaTitol').textContent = graellaLlocId ? llocData[graellaLlocId].nom
+    : (graellaSols ? 'records sols' : 'tots els records');
+  renderitzarGraella();
+  obrirCapa('pantallaGraella', function() { graellaLlocId = null; graellaSols = false; });
+}
+function alternarFiltre(u) {
+  filtreUsuaris[u] = !filtreUsuaris[u];
+  document.getElementById('filtreJana').classList.toggle('actiu', !!filtreUsuaris['jana']);
+  document.getElementById('filtreElia').classList.toggle('actiu', !!filtreUsuaris['elia']);
+  renderitzarGraella();
+}
+function renderitzarGraella() {
+  var grid = document.getElementById('graellaGrid');
+  var camp = document.getElementById('ordreCamp').value;
+  var dir = document.getElementById('ordreDir').value;
+  var filtra = Object.keys(filtreUsuaris).some(function(k) { return filtreUsuaris[k]; });
+  var ids = Object.keys(recordsData).filter(function(id) {
+    if (graellaLlocId && recordsData[id].llocId !== graellaLlocId) return false;
+    if (graellaSols && recordsData[id].llocId) return false;
+    return !filtra || filtreUsuaris[recordsData[id].usuari] === true;
+  });
+  ids.sort(function(a, b) {
+    var ra = recordsData[a], rb = recordsData[b], va, vb;
+    if (camp === 'usuari') {
+      va = ra.usuari || ''; vb = rb.usuari || '';
+      return dir === 'asc' ? va.localeCompare(vb) : vb.localeCompare(va);
+    }
+    if (camp === 'data') { va = ra.data ? new Date(ra.data).getTime() : 0; vb = rb.data ? new Date(rb.data).getTime() : 0; }
+    else { va = msDe(ra.creatEl); vb = msDe(rb.creatEl); }
+    return dir === 'asc' ? va - vb : vb - va;
+  });
+  document.getElementById('graellaCount').textContent = ids.length + ' records';
+  grid.innerHTML = '';
+  if (!ids.length) {
+    grid.innerHTML = '<p class="buit-msg">Cap record amb aquest filtre.</p>';
+    return;
+  }
+  ids.forEach(function(id, i) {
+    var r = recordsData[id];
+    var etiqueta = (r.llocId && llocData[r.llocId]) ? llocData[r.llocId].nom : (r.titol || '');
+    var el = document.createElement('div');
+    el.className = 'graella-item';
+    el.innerHTML = r.miniatura
+      ? '<img src="' + r.miniatura + '" alt="" loading="lazy">' + (etiqueta ? '<div class="graella-etiqueta">' + esc(etiqueta) + '</div>' : '')
+      : '<div class="graella-item-nofoto"><span>' + esc(etiqueta || r.text || 'record') + '</span></div>';
+    el.onclick = function() {
+      if (graellaLlocId) obrirVisorLloc(graellaLlocId, id);
+      else obrirVisorLlista(ids, i);
+    };
+    grid.appendChild(el);
+  });
+}
+
+/* ═══ PANTALLA: LLOCS ═══ */
+function obrirLlocs() {
+  renderitzarLlocs();
+  obrirCapa('pantallaLlocs');
+}
+function renderitzarLlocs() {
+  var cont = document.getElementById('llocsScroll');
+  var ids = Object.keys(llocData).filter(function(id) { return recordsDeLloc(id).length; });
+  ids.sort(function(a, b) { return (llocData[a].nom || '').localeCompare(llocData[b].nom || ''); });
+  var solts = Object.keys(recordsData).filter(function(id) { return !recordsData[id].llocId; }).length;
+  var html = '';
+  if (!ids.length) {
+    html += '<p class="buit-msg" style="padding:30px 10px">Encara no hi ha cap lloc.<br><br>Els llocs neixen sols: quan afegeixes un segon record al mateix punt, l\'app et proposa ajuntar-los i posar-hi nom.</p>';
+  } else {
+    html += '<div class="seccio-titol">' + ids.length + (ids.length === 1 ? ' lloc' : ' llocs') + '</div><div class="llocs-llista">';
+    ids.forEach(function(id) {
+      var recs = recordsDeLloc(id), portada = portadaDeLloc(id, recs), d = llocData[id];
+      html += '<div class="lloc-fila" onclick="obrirLlocDesDeLlista(\'' + id + '\')">' +
+        (portada ? '<img class="lloc-fila-img" src="' + recordsData[portada].miniatura + '" alt="">' : '<div class="lloc-fila-nofoto">✦</div>') +
+        '<div class="lloc-fila-cos">' +
+          '<div class="lloc-fila-nom">' + esc(d.nom) + '</div>' +
+          '<div class="lloc-fila-meta">' + recs.length + ' records</div>' +
+          (d.desc ? '<div class="lloc-fila-desc">' + esc(d.desc) + '</div>' : '') +
+        '</div></div>';
+    });
+    html += '</div>';
+  }
+  if (solts) {
+    html += '<div class="seccio-titol">records sols</div>' +
+      '<div class="lloc-fila" onclick="obrirGraellaSols()">' +
+        '<div class="lloc-fila-nofoto" data-icona="graella"></div>' +
+        '<div class="lloc-fila-cos">' +
+          '<div class="lloc-fila-nom">Records sense lloc</div>' +
+          '<div class="lloc-fila-meta">' + solts + (solts === 1 ? ' record' : ' records') + ' · cadascun al seu punt</div>' +
+        '</div></div>';
+  }
+  cont.innerHTML = html;
+  pintarIcones(cont);
+}
+function obrirLlocDesDeLlista(id) {
+  obrirVisorLloc(id);
+}
+function veureGraellaDelLloc(id, e) {
+  if (e) e.stopPropagation();
+  obrirGraella(id);
+}
+
+/* ═══ DADES ═══ */
+function nomCurtRecord(id) {
+  var r = recordsData[id] || {};
+  if (r.titol) return r.titol;
+  if (r.llocId && llocData[r.llocId]) return llocData[r.llocId].nom;
+  if (r.text) return r.text.length > 26 ? r.text.slice(0, 26) + '…' : r.text;
+  return r.data ? fmtDataCurta(r.data) : 'un record';
+}
+function obrirRecordQualsevol(id) {
+  var r = recordsData[id];
+  if (!r) return;
+  if (r.llocId && llocData[r.llocId]) obrirVisorLloc(r.llocId, id);
+  else obrirVisorRecord(id);
+}
+function quanFmt(id) {
+  var r = recordsData[id] || {};
+  if (r.data) return fmtData(r.data);
+  var ms = msDe(r.creatEl);
+  return ms ? fmtData(avuiISO(new Date(ms))) : '';
+}
+function ordreTemporal(id) {
+  var r = recordsData[id] || {};
+  return r.data ? new Date(r.data).getTime() : msDe(r.creatEl);
+}
+function parellaMesLluny(ids) {
+  var amb = ids.filter(function(id) { return typeof recordsData[id].lat === 'number'; });
+  var millor = null;
+  for (var i = 0; i < amb.length; i++) {
+    for (var j = i + 1; j < amb.length; j++) {
+      var d = distancia(recordsData[amb[i]], recordsData[amb[j]]);
+      if (!millor || d > millor.dist) millor = { a: amb[i], b: amb[j], dist: d };
+    }
+  }
+  return millor;
+}
+function obrirStats() {
+  var scroll = document.getElementById('statsScroll');
+  var recIds = Object.keys(recordsData);
+  var llocIds = Object.keys(llocData).filter(function(id) { return recordsDeLloc(id).length; });
+  if (!recIds.length) {
+    scroll.innerHTML = '<p class="buit-msg">Encara no hi ha res per comptar.</p>';
+    obrirCapa('pantallaStats'); return;
+  }
+  var perUsuari = {}, perMes = {}, perDia = {}, perLloc = {}, ambFoto = 0;
+  recIds.forEach(function(id) {
+    var r = recordsData[id];
+    perUsuari[r.usuari || '?'] = (perUsuari[r.usuari || '?'] || 0) + 1;
+    if (r.data) {
+      perMes[String(r.data).substring(0,7)] = (perMes[String(r.data).substring(0,7)] || 0) + 1;
+      perDia[r.data] = (perDia[r.data] || 0) + 1;
+    }
+    if (r.teFoto) ambFoto++;
+  });
+  llocIds.forEach(function(id) { perLloc[id] = recordsDeLloc(id).length; });
+
+  var ordenats = recIds.slice().sort(function(a, b) { return ordreTemporal(a) - ordreTemporal(b); });
+  var primer = ordenats[0], ultim = ordenats[ordenats.length - 1];
+  var lluny = parellaMesLluny(recIds);
+  var mesos = Object.keys(perMes).sort();
+  var maxMes = mesos.length ? Math.max.apply(null, mesos.map(function(m) { return perMes[m]; })) : 1;
+  var mesTop = mesos.slice().sort(function(a, b) { return perMes[b] - perMes[a]; })[0];
+  var dies = Object.keys(perDia);
+  var diaTop = dies.sort(function(a, b) { return perDia[b] - perDia[a]; })[0];
+  var llocsOrd = llocIds.slice().sort(function(a, b) { return perLloc[b] - perLloc[a]; });
+  var maxLloc = llocsOrd.length ? perLloc[llocsOrd[0]] : 1;
+  var diesJunts = Math.floor((new Date() - new Date(DATA_INICI)) / 86400000);
+  var diesUltim = Math.floor((new Date() - new Date(ordreTemporal(ultim))) / 86400000);
+  function fmtMes(m) {
+    var p = m.split('-'), noms = ['gen','feb','mar','abr','mai','jun','jul','ago','set','oct','nov','des'];
+    return noms[parseInt(p[1],10)-1] + ' ' + p[0].substring(2);
+  }
+  function fmtMesLlarg(m) {
+    var p = m.split('-'), noms = ['gener','febrer','març','abril','maig','juny','juliol','agost','setembre','octubre','novembre','desembre'];
+    return noms[parseInt(p[1],10)-1] + ' de ' + p[0];
+  }
+
+  var html = '<div class="xifres">' +
+    '<div class="xifra"><div class="xifra-num">' + recIds.length + '</div><div class="xifra-lab">records</div></div>' +
+    '<div class="xifra"><div class="xifra-num">' + llocIds.length + '</div><div class="xifra-lab">llocs</div></div>' +
+    '<div class="xifra"><div class="xifra-num">' + ambFoto + '</div><div class="xifra-lab">amb foto</div></div>' +
+    '<div class="xifra"><div class="xifra-num">' + diesJunts + '</div><div class="xifra-lab">dies juntes</div></div>' +
+    '</div>';
+
+  html += '<div class="seccio-titol">qui ho guarda</div><div class="stats-user-split">';
+  ['jana','elia'].forEach(function(u) {
+    var n = perUsuari[u] || 0, pct = Math.round(n / recIds.length * 100);
+    html += '<div class="stats-user-col"><div class="stats-user-name">' + nomUsuari(u) + '</div>' +
+      '<div class="stats-user-num">' + n + '</div><div class="stats-user-pct">' + pct + '%</div></div>';
+  });
+  html += '</div>';
+
+  html += '<div class="seccio-titol">fets</div>';
+  html += '<div class="fet"><div class="fet-etiqueta">El primer</div>' +
+    '<div class="fet-valor"><span class="enllac" onclick="obrirRecordQualsevol(\'' + primer + '\')">' + esc(nomCurtRecord(primer)) + '</span></div>' +
+    '<div class="fet-extra">' + quanFmt(primer) + '</div></div>';
+  html += '<div class="fet"><div class="fet-etiqueta">L\'últim</div>' +
+    '<div class="fet-valor"><span class="enllac" onclick="obrirRecordQualsevol(\'' + ultim + '\')">' + esc(nomCurtRecord(ultim)) + '</span></div>' +
+    '<div class="fet-extra">' + quanFmt(ultim) + (diesUltim > 0 ? ' · fa ' + diesUltim + (diesUltim === 1 ? ' dia' : ' dies') : ' · avui') + '</div></div>';
+  if (lluny && lluny.dist > 0) {
+    html += '<div class="fet"><div class="fet-etiqueta">Els dos més lluny l\'un de l\'altre</div>' +
+      '<div class="fet-valor">' + fmtDistancia(lluny.dist) + '</div>' +
+      '<div class="fet-extra">de <span class="enllac" onclick="obrirRecordQualsevol(\'' + lluny.a + '\')">' + esc(nomCurtRecord(lluny.a)) + '</span>' +
+      ' a <span class="enllac" onclick="obrirRecordQualsevol(\'' + lluny.b + '\')">' + esc(nomCurtRecord(lluny.b)) + '</span>, en línia recta</div></div>';
+  }
+  if (mesTop) {
+    html += '<div class="fet"><div class="fet-etiqueta">El mes més ple</div>' +
+      '<div class="fet-valor">' + fmtMesLlarg(mesTop) + '</div>' +
+      '<div class="fet-extra">' + perMes[mesTop] + ' records</div></div>';
+  }
+  if (diaTop && perDia[diaTop] > 1) {
+    html += '<div class="fet"><div class="fet-etiqueta">El dia més ple</div>' +
+      '<div class="fet-valor">' + fmtData(diaTop) + '</div>' +
+      '<div class="fet-extra">' + perDia[diaTop] + ' records en un sol dia</div></div>';
+  }
+
+  if (llocsOrd.length) {
+    html += '<div class="seccio-titol">on tornem més</div>';
+    llocsOrd.slice(0, 6).forEach(function(id) {
+      html += '<div class="stats-bar-row"><div class="stats-bar-label">' + esc(llocData[id].nom) + '</div>' +
+        '<div class="stats-bar-wrap"><div class="stats-bar-fill" style="width:' + Math.round(perLloc[id]/maxLloc*100) + '%"></div></div>' +
+        '<div class="stats-bar-count">' + perLloc[id] + '</div></div>';
+    });
+  }
+  if (mesos.length) {
+    html += '<div class="seccio-titol">mes a mes</div>';
+    mesos.forEach(function(m) {
+      html += '<div class="stats-month-row"><div class="stats-month-label">' + fmtMes(m) + '</div>' +
+        '<div class="stats-month-bar-wrap"><div class="stats-month-bar-fill" style="width:' + Math.round(perMes[m]/maxMes*100) + '%"></div></div>' +
+        '<div class="stats-bar-count">' + perMes[m] + '</div></div>';
+    });
+  }
+
+  html += '<div class="stats-peu">' +
+    '<button class="btn-ghost" id="btnCopia" onclick="descarregarCopia()">Descarregar una còpia de tot</button>' +
+    '<p class="stats-nota">Un fitxer amb els records, els textos, les dates i les fotos, per si algun dia passa alguna cosa. Guarda\'l on el puguis retrobar.</p>' +
+    '</div>';
+
+  scroll.innerHTML = html;
+  scroll.scrollTop = 0;
+  obrirCapa('pantallaStats');
+}
+
+/* ═══ CÒPIA DE SEGURETAT ═══ */
+function descarregarCopia() {
+  var btn = document.getElementById('btnCopia');
+  btn.disabled = true;
+  var copia = { versio: 3, quan: new Date().toISOString(), llocs: [], records: [] };
+  Object.keys(llocData).forEach(function(id) { copia.llocs.push({ id: id, dades: llocData[id] }); });
+  var ids = Object.keys(recordsData), fets = 0;
+  btn.textContent = 'Preparant... 0/' + ids.length;
+  ids.reduce(function(p, id) {
+    return p.then(function() {
+      return db.collection('fotos').doc(id).get().then(function(doc) {
+        copia.records.push({ id: id, dades: recordsData[id], foto: doc.exists ? doc.data().foto : null });
+      }).catch(function() {
+        copia.records.push({ id: id, dades: recordsData[id], foto: null });
+      }).then(function() {
+        fets++;
+        if (fets % 5 === 0 || fets === ids.length) btn.textContent = 'Preparant... ' + fets + '/' + ids.length;
+      });
+    });
+  }, Promise.resolve()).then(function() {
+    var blob = new Blob([JSON.stringify(copia)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'mapa-copia-' + avuiISO() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function() { URL.revokeObjectURL(a.href); }, 4000);
+    btn.disabled = false; btn.textContent = 'Descarregar una còpia de tot';
+    mostrarToast('Còpia descarregada');
+  }).catch(function(e) {
+    console.error(e);
+    btn.disabled = false; btn.textContent = 'Tornar a provar';
+    mostrarToast('No s\'ha pogut fer la còpia');
+  });
+}
+
+/* ═══ NETEJA DE LES DADES ANTIGUES ═══
+   Els records vells vivien dins de cada lloc. Ja no s'usen: els esborrem
+   una sola vegada, quan ja hi ha dades noves carregades. */
+var netejaIniciada = false;
+function netejarDadesAntigues() {
+  if (netejaIniciada || !Object.keys(recordsData).length) return;
+  netejaIniciada = true;
+  db.collection('config').doc('estat').get().then(function(doc) {
+    if (doc.exists && doc.data().netejat) return;
+    var esborrats = 0;
+    return Object.keys(llocData).reduce(function(p, llocId) {
+      return p.then(function() {
+        return db.collection('llocs').doc(llocId).collection('records').get().then(function(snap) {
+          if (!snap.docs.length) return;
+          return snap.docs.reduce(function(q, d) {
+            return q.then(function() { esborrats++; return d.ref.delete(); });
+          }, Promise.resolve());
+        });
+      });
+    }, Promise.resolve()).then(function() {
+      if (esborrats) console.log('Netejats ' + esborrats + ' records del format antic.');
+      return db.collection('config').doc('estat').set({ migratV2: true, netejat: true, quan: new Date().toISOString() });
+    });
+  }).catch(function(e) { console.log('neteja ajornada:', e && e.message); });
+}
+</script>
+</body>
+</html>
